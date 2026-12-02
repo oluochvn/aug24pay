@@ -107,250 +107,297 @@ async function downloadPdf(
   transactions: Transaction[],
   currency: Currency,
   kesPerUsd: number | null,
-  kesPerBtc: number | null
+  kesPerBtc: number | null,
+  username: string
 ) {
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const W = doc.internal.pageSize.getWidth();
   const H = doc.internal.pageSize.getHeight();
-  const M = 40;
+  const M = 46;
   const right = W - M;
-  let y = M;
-  const ensure = (h: number) => {
-    if (y + h > H - M) {
-      doc.addPage();
-      y = M;
-    }
-  };
-  const income = report.income || 0;
-  const expenses = report.expenses || 0;
-  const categoryTotal = report.categories.reduce((s, c) => s + c.total, 0);
+  const income = report.income ?? 0;
+  const expenses = report.expenses ?? 0;
   const money = (amount: number) =>
     formatCurrency(amount, currency, kesPerUsd, kesPerBtc);
   const signedMoney = (amount: number) =>
     `${amount < 0 ? "-" : ""}${money(Math.abs(amount))}`;
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(10);
-  doc.setTextColor(107, 114, 128);
-  doc.text("paytrack", M, y + 8);
-  y += 28;
-  doc.setFontSize(22);
-  doc.setTextColor(17, 24, 39);
-  doc.text("Financial report", M, y);
-  y += 18;
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(10);
-  doc.setTextColor(107, 114, 128);
+  const generatedAt = new Date();
+  const receiptNo = `PT-${generatedAt.getTime().toString().slice(-8)}`;
   const period = months === 1 ? "Last month" : `Last ${months} months`;
-  const generated = new Date().toLocaleDateString("en-KE", {
+  const generatedDate = generatedAt.toLocaleDateString("en-KE", {
     day: "numeric",
     month: "long",
     year: "numeric",
   });
-  doc.text(`${period}  |  Generated ${generated}`, M, y);
-  y += 28;
-  const gap = 10;
-  const boxW = (W - 2 * M - gap) / 2;
-  const boxH = 54;
-  const boxes = [
-    { label: "Income", value: money(income), color: [22, 163, 74] },
-    { label: "Expenses", value: money(expenses), color: [255, 77, 82] },
-  ];
-
-  boxes.forEach((b, i) => {
-    const x = M + i * (boxW + gap);
-    doc.setDrawColor(229, 229, 229);
-    doc.setFillColor(255, 255, 255);
-    doc.rect(x, y, boxW, boxH, "FD");
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(9);
-    doc.setTextColor(107, 114, 128);
-    doc.text(b.label, x + 10, y + 18);
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(11);
-    doc.setTextColor(b.color[0], b.color[1], b.color[2]);
-    doc.text(b.value, x + 10, y + 38);
-  });
-  y += boxH + 30;
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(12);
-  doc.setTextColor(17, 24, 39);
-  doc.text("Income vs expenses by month", M, y);
-  y += 16;
-  const cols = {
-    month: M,
-    income: M + 250,
-    expenses: M + 370,
-    net: right,
-  };
-  const tableHeader = () => {
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(9);
-    doc.setTextColor(107, 114, 128);
-    doc.text("Month", cols.month, y);
-    doc.text("Income", cols.income, y, { align: "right" });
-    doc.text("Expenses", cols.expenses, y, { align: "right" });
-    doc.text("Net", cols.net, y, { align: "right" });
-    y += 6;
-    doc.setDrawColor(229, 229, 229);
-    doc.line(M, y, right, y);
-    y += 14;
-  };
-  tableHeader();
-  if (report.months.length === 0) {
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(10);
-    doc.setTextColor(107, 114, 128);
-    doc.text("No transactions in this period yet.", M, y);
-    y += 20;
-  }
-  report.months.forEach((m) => {
-    if (y + 20 > H - M) {
-      doc.addPage();
-      y = M;
-      tableHeader();
-    }
-    const mNet = m.income - m.expenses;
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(10);
-    doc.setTextColor(17, 24, 39);
-    doc.text(`${m.label} ${m.year}`, cols.month, y);
-
-    doc.setTextColor(22, 163, 74);
-    doc.text(money(m.income), cols.income, y, { align: "right" });
-
-    doc.setTextColor(255, 77, 82);
-    doc.text(money(m.expenses), cols.expenses, y, { align: "right" });
-
-    if (mNet < 0) doc.setTextColor(255, 77, 82);
-    else doc.setTextColor(17, 24, 39);
-    doc.text(signedMoney(mNet), cols.net, y, { align: "right" });
-    y += 8;
-    doc.setDrawColor(240, 240, 240);
-    doc.line(M, y, right, y);
-    y += 14;
-  });
-  y += 16;
-  ensure(60);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(12);
-  doc.setTextColor(17, 24, 39);
-  doc.text("Spending by category", M, y);
-  y += 18;
-
-  if (report.categories.length === 0) {
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(10);
-    doc.setTextColor(107, 114, 128);
-    doc.text("No expenses in this period yet.", M, y);
-    y += 20;
-  }
-  report.categories.forEach((c) => {
-    ensure(36);
-    const pct = categoryTotal ? Math.round((c.total / categoryTotal) * 100) : 0;
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(10);
-    doc.setTextColor(17, 24, 39);
-    doc.text(c.category, M, y);
-    doc.setTextColor(107, 114, 128);
-    doc.text(`${money(c.total)} - ${pct}%`, right, y, { align: "right" });
-    y += 8;
-    const trackW = right - M;
-    doc.setFillColor(229, 229, 229);
-    doc.rect(M, y, trackW, 6, "F");
-    if (pct > 0) {
-      doc.setFillColor(99, 102, 241);
-      doc.rect(M, y, Math.max(6, (trackW * pct) / 100), 6, "F");
-    }
-    y += 24;
-  });
-  y += 10;
-  ensure(60);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(12);
-  doc.setTextColor(17, 24, 39);
-  doc.text(`All transactions (${transactions.length})`, M, y);
-  y += 16;
-  const tc = { date: M, category: M + 80, note: M + 195, amount: right };
-
   const clip = (text: string, width: number) => {
     if (doc.getTextWidth(text) <= width) return text;
-    let out = text;
-    while (out.length > 1 && doc.getTextWidth(`${out}...`) > width) {
-      out = out.slice(0, -1);
+    let result = text;
+    while (result.length > 1 && doc.getTextWidth(`${result}...`) > width) {
+      result = result.slice(0, -1);
     }
-    return `${out}...`;
+    return `${result}...`;
   };
-  const txHeader = () => {
+  let y = 42;
+  const drawReceiptHeader = (continued = false) => {
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(continued ? 15 : 28);
+    doc.setTextColor(17, 17, 17);
+    doc.text(continued ? "RECEIPT - CONTINUED" : "RECEIPT", M, y + 24);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.setTextColor(82, 82, 82);
+    doc.text(`Receipt No. ${receiptNo}`, right, y + 12, { align: "right" });
+    doc.text(`Date: ${generatedDate}`, right, y + 28, { align: "right" });
+    y += continued ? 48 : 68;
+  };
+  const drawPartyBlock = (x: number, title: string, name: string, detail: string) => {
+    const blockW = (right - M - 32) / 2;
     doc.setFont("helvetica", "bold");
     doc.setFontSize(9);
-    doc.setTextColor(107, 114, 128);
-    doc.text("Date", tc.date, y);
-    doc.text("Category", tc.category, y);
-    doc.text("Note", tc.note, y);
-    doc.text("Amount", tc.amount, y, { align: "right" });
-    y += 6;
+    doc.setTextColor(17, 17, 17);
+    doc.text(title, x, y);
+    doc.setDrawColor(82, 82, 82);
+    doc.setLineWidth(0.7);
+    doc.line(x, y + 6, x + blockW, y + 6);
+    doc.setFontSize(10);
+    doc.text(clip(name, blockW), x, y + 23);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.setTextColor(82, 82, 82);
+    doc.text(clip(detail, blockW), x, y + 39);
+  };
+  drawReceiptHeader();
+  const blockW = (right - M - 32) / 2;
+  drawPartyBlock(M, "BILLED TO", username || "Personal account", `Report period: ${period}`);
+  drawPartyBlock(M + blockW + 32, "SENT BY", "Paytrack", "Personal finance report");
+  y += 70;
+
+  const monthlyColumns = {
+    month: M,
+    income: M + 245,
+    expenses: M + 365,
+    net: right,
+  };
+  const drawMonthlyHeader = (continued = false) => {
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9);
+    doc.setTextColor(17, 17, 17);
+    doc.text(continued ? "MONTHLY TOTALS - CONTINUED" : "MONTHLY TOTALS", M, y);
+    y += 15;
+    doc.setFontSize(8);
+    doc.text("MONTH", monthlyColumns.month, y);
+    doc.text("INCOME", monthlyColumns.income, y, { align: "right" });
+    doc.text("EXPENSES", monthlyColumns.expenses, y, { align: "right" });
+    doc.text("NET", monthlyColumns.net, y, { align: "right" });
+    y += 7;
+    doc.setDrawColor(156, 156, 156);
+    doc.line(M, y, right, y);
+    y += 13;
+  };
+  drawMonthlyHeader();
+  report.months.forEach((month) => {
+    if (y + 18 + 135 > H - M) {
+      doc.addPage();
+      y = 42;
+      drawReceiptHeader(true);
+      drawMonthlyHeader(true);
+    }
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.setTextColor(55, 55, 55);
+    doc.text(`${month.label} ${month.year}`, monthlyColumns.month, y);
+    doc.text(money(month.income), monthlyColumns.income, y, { align: "right" });
+    doc.text(money(month.expenses), monthlyColumns.expenses, y, { align: "right" });
+    doc.text(signedMoney(month.income - month.expenses), monthlyColumns.net, y, {
+      align: "right",
+    });
+    y += 7;
     doc.setDrawColor(229, 229, 229);
     doc.line(M, y, right, y);
-    y += 14;
+    y += 12;
+  });
+  y += 16;
+
+  const columns = {
+    description: M,
+    date: M + 285,
+    type: right - 105,
+    amount: right,
   };
-  txHeader();
+  const drawTableHeader = () => {
+    doc.setDrawColor(55, 55, 55);
+    doc.setLineWidth(0.8);
+    doc.line(M, y, right, y);
+    y += 18;
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9);
+    doc.setTextColor(17, 17, 17);
+    doc.text("ITEM DESCRIPTION", columns.description, y);
+    doc.text("DATE", columns.date, y);
+    doc.text("TYPE", columns.type, y);
+    doc.text("TOTAL", columns.amount, y, { align: "right" });
+    y += 8;
+    doc.setDrawColor(156, 156, 156);
+    doc.setLineWidth(0.5);
+    doc.line(M, y, right, y);
+    y += 16;
+  };
+  drawTableHeader();
+  const rowHeight = 28;
   if (transactions.length === 0) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(10);
-    doc.setTextColor(107, 114, 128);
-    doc.text("No transactions in this period yet.", M, y);
-    y += 20;
+    doc.setTextColor(82, 82, 82);
+    doc.text("No transactions recorded for this period.", M, y);
+    y += rowHeight;
   }
-  transactions.forEach((t) => {
-    if (y + 20 > H - M) {
+  transactions.forEach((transaction) => {
+    if (y + rowHeight + 135 > H - M) {
       doc.addPage();
-      y = M;
-      txHeader();
+      y = 42;
+      drawReceiptHeader(true);
+      drawTableHeader();
     }
-    const isIncome = t.type === "income";
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
-    doc.setTextColor(107, 114, 128);
+    doc.setTextColor(17, 17, 17);
+    const description = transaction.note
+      ? `${transaction.category || "Transaction"} - ${transaction.note}`
+      : transaction.category || "Transaction";
+    doc.text(clip(description, 265), columns.description, y);
     doc.text(
-      new Date(t.date).toLocaleDateString("en-KE", {
+      new Date(transaction.date).toLocaleDateString("en-KE", {
         day: "numeric",
         month: "short",
         year: "numeric",
       }),
-      tc.date,
+      columns.date,
       y
     );
-    doc.setTextColor(17, 24, 39);
-    doc.text(clip(t.category || "-", 105), tc.category, y);
-
-    doc.setTextColor(107, 114, 128);
-    doc.text(clip(t.note || "-", 175), tc.note, y);
-
-    if (isIncome) doc.setTextColor(22, 163, 74);
-    else doc.setTextColor(255, 77, 82);
-    doc.text(`${isIncome ? "+" : "-"}${money(t.amount)}`, tc.amount, y, {
-      align: "right",
-    });
-    y += 7;
-    doc.setDrawColor(240, 240, 240);
+    doc.text(transaction.type === "income" ? "Income" : "Expense", columns.type, y);
+    doc.setFont("helvetica", "bold");
+    doc.text(
+      `${transaction.type === "income" ? "+" : "-"}${money(Math.abs(transaction.amount))}`,
+      columns.amount,
+      y,
+      { align: "right" }
+    );
+    y += 9;
+    doc.setDrawColor(229, 229, 229);
+    doc.setLineWidth(0.4);
     doc.line(M, y, right, y);
-    y += 13;
+    y += rowHeight - 9;
   });
+
+  if (y + 130 > H - M) {
+    doc.addPage();
+    y = 42;
+    drawReceiptHeader(true);
+  }
+  y += 4;
+  doc.setDrawColor(55, 55, 55);
+  doc.setLineWidth(0.8);
+  doc.line(M, y, right, y);
+  y += 22;
+  const summaryTop = y;
+  const summaryX = M + (right - M) * 0.57;
+  const leftWidth = summaryX - M - 20;
+  const categoryTotal = report.categories.reduce(
+    (total, category) => total + category.total,
+    0
+  );
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(9);
+  doc.setTextColor(17, 17, 17);
+  doc.text("SPENDING BY CATEGORY", M, summaryTop);
+  doc.text("SUMMARY", summaryX, summaryTop);
+  let categoryY = summaryTop + 19;
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9);
+  doc.setTextColor(82, 82, 82);
+  if (report.categories.length === 0) {
+    doc.text("No expenses in this period.", M, categoryY);
+    categoryY += 16;
+  } else {
+    report.categories.forEach((category) => {
+      if (categoryY + 18 > H - M - 20) {
+        doc.addPage();
+        y = 42;
+        drawReceiptHeader(true);
+        categoryY = y + 8;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.setTextColor(17, 17, 17);
+        doc.text("SPENDING BY CATEGORY - CONTINUED", M, categoryY);
+        categoryY += 18;
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(82, 82, 82);
+      }
+      doc.text(clip(category.category, leftWidth - 68), M, categoryY);
+      const percent = categoryTotal
+        ? Math.round((category.total / categoryTotal) * 100)
+        : 0;
+      doc.text(`${money(category.total)} - ${percent}%`, M + leftWidth, categoryY, {
+        align: "right",
+      });
+      categoryY += 17;
+    });
+  }
+  const summaryRows = [
+    { label: "Income", value: money(income) },
+    { label: "Expenses", value: money(expenses) },
+    { label: "Net total", value: signedMoney(income - expenses), bold: true },
+  ];
+  let summaryY = summaryTop + 19;
+  const summaryRight = right;
+  const summaryValueX = right;
+  const summaryLabelX = summaryX;
+  summaryRows.forEach((row, index) => {
+    if (index === summaryRows.length - 1) {
+      doc.setDrawColor(156, 156, 156);
+      doc.line(summaryLabelX, summaryY - 5, summaryRight, summaryY - 5);
+    }
+    doc.setFont("helvetica", row.bold ? "bold" : "normal");
+    doc.setFontSize(9);
+    const textColor = row.bold ? 17 : 82;
+    doc.setTextColor(textColor, textColor, textColor);
+    doc.text(row.label, summaryLabelX, summaryY);
+    doc.text(row.value, summaryValueX, summaryY, { align: "right" });
+    summaryY += 18;
+  });
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8);
+  doc.setTextColor(107, 107, 107);
+  doc.text(
+    `${transactions.length} transaction${transactions.length === 1 ? "" : "s"}`,
+    summaryLabelX,
+    summaryY
+  );
+
+  y = Math.max(categoryY, summaryY) + 24;
+  if (y + 24 > H - M) {
+    doc.addPage();
+    y = 42;
+    drawReceiptHeader(true);
+  }
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9);
+  doc.setTextColor(107, 107, 107);
+  doc.text("Thank you for using Paytrack.", W / 2, y, { align: "center" });
+
   const pages = doc.getNumberOfPages();
   for (let i = 1; i <= pages; i++) {
     doc.setPage(i);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
-    doc.setTextColor(156, 163, 175);
+    doc.setTextColor(156, 156, 156);
     doc.text(`Page ${i} of ${pages}`, right, H - 20, { align: "right" });
     doc.text("paytrack", M, H - 20);
   }
 
-  const date = new Date().toISOString().slice(0, 10);
-  doc.save(`paytrack-report-${months}m-${date}.pdf`);
+  const date = generatedAt.toISOString().slice(0, 10);
+  doc.save(`paytrack-receipt-${months}m-${date}.pdf`);
 }
 const CHART_W = 600;
 const CHART_H = 200;
@@ -581,7 +628,8 @@ function Reports() {
         transactions,
         currency,
         kesPerUsd,
-        kesPerBtc
+        kesPerBtc,
+        username
       );
     } catch (err) {
       setExportError(

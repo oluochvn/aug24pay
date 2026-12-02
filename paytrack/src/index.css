@@ -260,3 +260,18 @@ body {
 :root[data-theme="light"] .landing-grain::before {
   opacity: 0.06;
 }
+
+.dashboard [class~="bg-white"][class~="border-neutral-200"]:not(button):not(input),
+.admin-dashboard [class~="bg-white"][class~="border-neutral-200"]:not(button):not(input) {
+  background-color: rgb(255 255 255 / 76%) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgb(17 24 39 / 5%);
+}
+
+:root[data-theme="dark"] .dashboard [class~="bg-white"][class~="border-neutral-200"]:not(button):not(input),
+:root[data-theme="dark"] .admin-dashboard [class~="bg-white"][class~="border-neutral-200"]:not(button):not(input) {
+  background-color: rgb(18 18 19 / 78%) !important;
+  border-color: rgb(255 255 255 / 10%) !important;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}

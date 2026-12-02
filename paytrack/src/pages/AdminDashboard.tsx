@@ -199,7 +199,7 @@ export default function AdminDashboard() {
   if (authorized === null) {
     return (
       <main className="admin-dashboard flex min-h-screen items-center justify-center bg-[#F2F2F2] px-4 text-[#111827]">
-        <div className="max-w-md rounded-xl border border-neutral-200 bg-white p-6 text-center">
+        <div className="max-w-md rounded border border-neutral-200 bg-white p-6 text-center">
           <p role={error ? "alert" : "status"} className="text-sm text-gray-600">
             {error || "Verifying admin access..."}
           </p>
@@ -207,7 +207,7 @@ export default function AdminDashboard() {
             <button
               type="button"
               onClick={() => navigate("/login", { replace: true })}
-              className="mt-4 rounded-lg bg-[#4ade80] px-4 py-2 text-sm font-medium text-[#09090a]"
+              className="mt-4 rounded bg-[#111827] px-4 py-2 text-sm font-medium text-white"
             >
               Return to login
             </button>
@@ -224,7 +224,7 @@ export default function AdminDashboard() {
       <div className="mx-auto max-w-6xl">
         <header className="flex flex-wrap items-center justify-between gap-4 pr-16">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#111827] text-white">
+            <div className="flex h-10 w-10 items-center justify-center rounded bg-[#111827] text-white">
               <Shield size={20} />
             </div>
             <div>
@@ -235,7 +235,7 @@ export default function AdminDashboard() {
           <button
             type="button"
             onClick={logout}
-            className="flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50"
+            className="flex items-center gap-2 rounded border border-neutral-200 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50"
           >
             <LogOut size={16} />
             Log out
@@ -245,7 +245,7 @@ export default function AdminDashboard() {
         {error && (
           <p
             role="alert"
-            className="mt-5 rounded-lg border border-neutral-200 bg-neutral-100 px-4 py-3 text-sm text-gray-400"
+            className="mt-5 rounded border border-neutral-200 bg-neutral-100 px-4 py-3 text-sm text-gray-400"
           >
             {error}
           </p>
@@ -253,14 +253,14 @@ export default function AdminDashboard() {
         {notice && (
           <p
             role="status"
-            className="mt-5 rounded-lg border border-[#285338] bg-[#14251b] px-4 py-3 text-sm text-[#4ade80]"
+            className="mt-5 rounded border border-neutral-200 bg-neutral-100 px-4 py-3 text-sm text-[#111827]"
           >
             {notice}
           </p>
         )}
 
         <section className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <div className="rounded-2xl border border-neutral-200 bg-white p-5">
+          <div className="rounded border border-neutral-200 bg-white p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="flex items-center gap-2 text-lg font-semibold">
@@ -281,7 +281,7 @@ export default function AdminDashboard() {
                     )
                   );
                 }}
-                className="rounded-lg border border-neutral-200 px-3 py-2 text-sm hover:bg-neutral-50"
+                className="rounded border border-neutral-200 px-3 py-2 text-sm hover:bg-neutral-50"
               >
                 Refresh
               </button>
@@ -318,9 +318,9 @@ export default function AdminDashboard() {
                         </td>
                         <td className="py-4 pr-4">
                           <span
-                            className={`rounded-full px-2.5 py-1 text-xs font-medium ${
+                            className={`rounded px-2.5 py-1 text-xs font-medium ${
                               user.status === "approved"
-                                ? "bg-[#14251b] text-[#4ade80]"
+                                ? "bg-neutral-100 text-[#111827]"
                                 : "bg-neutral-100 text-gray-500"
                             }`}
                           >
@@ -340,7 +340,7 @@ export default function AdminDashboard() {
                                 type="button"
                                 disabled={busyUserId === user.id}
                                 onClick={() => void runUserAction(user, "approve")}
-                                className="flex items-center gap-1 rounded-lg bg-[#4ade80] px-2.5 py-2 text-xs font-medium text-[#09090a] hover:bg-[#4ade80] disabled:opacity-50"
+                                className="flex items-center gap-1 rounded bg-[#111827] px-2.5 py-2 text-xs font-medium text-white hover:bg-[#292a2d] disabled:opacity-50"
                               >
                                 <Check size={14} />
                                 Approve
@@ -359,7 +359,7 @@ export default function AdminDashboard() {
                                   ? "You cannot delete your own account here."
                                   : "Delete user"
                               }
-                              className="rounded-lg border border-neutral-200 p-2 text-gray-400 hover:bg-neutral-100 disabled:opacity-50"
+                              className="rounded border border-neutral-200 p-2 text-gray-400 hover:bg-neutral-100 disabled:opacity-50"
                             >
                               <Trash2 size={15} />
                             </button>
@@ -373,7 +373,7 @@ export default function AdminDashboard() {
             )}
           </div>
 
-          <section className="h-fit rounded-2xl border border-neutral-200 bg-white p-5">
+          <section className="h-fit rounded border border-neutral-200 bg-white p-5">
             <h2 className="flex items-center gap-2 text-lg font-semibold">
               <Plus size={19} />
               Add user
@@ -391,7 +391,7 @@ export default function AdminDashboard() {
                   onChange={(event) =>
                     setForm({ ...form, username: event.target.value })
                   }
-                  className="mt-1.5 w-full rounded-lg border border-neutral-200 px-3 py-2.5 text-sm outline-none focus:border-[#4ade80] focus:ring-2 focus:ring-[#4ade80]/20"
+                  className="mt-1.5 w-full rounded border border-neutral-200 px-3 py-2.5 text-sm outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-900/10"
                 />
               </label>
               <label className="block text-sm font-medium">
@@ -404,7 +404,7 @@ export default function AdminDashboard() {
                   onChange={(event) =>
                     setForm({ ...form, email: event.target.value })
                   }
-                  className="mt-1.5 w-full rounded-lg border border-neutral-200 px-3 py-2.5 text-sm outline-none focus:border-[#4ade80] focus:ring-2 focus:ring-[#4ade80]/20"
+                  className="mt-1.5 w-full rounded border border-neutral-200 px-3 py-2.5 text-sm outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-900/10"
                 />
               </label>
               <label className="block text-sm font-medium">
@@ -418,13 +418,13 @@ export default function AdminDashboard() {
                   onChange={(event) =>
                     setForm({ ...form, password: event.target.value })
                   }
-                  className="mt-1.5 w-full rounded-lg border border-neutral-200 px-3 py-2.5 text-sm outline-none focus:border-[#4ade80] focus:ring-2 focus:ring-[#4ade80]/20"
+                  className="mt-1.5 w-full rounded border border-neutral-200 px-3 py-2.5 text-sm outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-900/10"
                 />
               </label>
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full rounded-lg bg-[#4ade80] px-4 py-3 text-sm font-medium text-[#09090a] hover:bg-[#4ade80] disabled:cursor-not-allowed disabled:opacity-50"
+                className="w-full rounded bg-[#111827] px-4 py-3 text-sm font-medium text-white hover:bg-[#292a2d] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {saving ? "Creating..." : "Create approved user"}
               </button>

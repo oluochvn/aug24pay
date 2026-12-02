@@ -7,6 +7,7 @@ import {
   ArrowLeftRight,
   PiggyBank,
   BarChart3,
+  CalendarDays,
   Download,
 } from "lucide-react";
 import { logout, useApi } from "../lib/useApi";
@@ -57,21 +58,21 @@ const ranges = [
   { label: "6M", value: 6 },
   { label: "12M", value: 12 },
 ];
-
 const menu = [
   { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard },
   { label: "Transactions", to: "/transactions", icon: ArrowLeftRight },
   { label: "Savings", to: "/savings", icon: PiggyBank },
+  { label: "Subscriptions", to: "/subscriptions", icon: CalendarDays },
   { label: "Reports", to: "/reports", icon: BarChart3 },
 ];
 
 const sideLink = ({ isActive }: { isActive: boolean }) =>
-  `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
+  `flex items-center gap-3 rounded px-3 py-2.5 text-sm transition-colors ${
     isActive
       ? "bg-white font-medium text-[#111827] shadow-sm"
       : "text-gray-500 hover:bg-white/60"
   }`;
-const card = "rounded-2xl border border-neutral-200 bg-white p-4";
+const card = "rounded border border-neutral-200 bg-white p-4";
 async function fetchTransactions(months: number): Promise<Transaction[]> {
   const token = localStorage.getItem("token");
 
@@ -464,8 +465,8 @@ function TrendChart({ months }: { months: MonthData[] }) {
           >
             <defs>
               <linearGradient id="trend-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#4ade80" stopOpacity="0.2" />
-                <stop offset="100%" stopColor="#4ade80" stopOpacity="0" />
+                <stop offset="0%" stopColor="#111827" stopOpacity="0.12" />
+                <stop offset="100%" stopColor="#111827" stopOpacity="0" />
               </linearGradient>
             </defs>
 
@@ -486,7 +487,7 @@ function TrendChart({ months }: { months: MonthData[] }) {
               <path
                 d={incPath}
                 fill="none"
-                stroke="#4ade80"
+                stroke="#111827"
                 strokeWidth={2.5}
                 strokeLinecap="butt"
                 strokeLinejoin="miter"
@@ -495,19 +496,19 @@ function TrendChart({ months }: { months: MonthData[] }) {
             )}
           </svg>
           <div
-            className="pointer-events-none absolute inset-y-0 border-l border-dashed border-[#4ade80]"
+            className="pointer-events-none absolute inset-y-0 border-l border-dashed border-neutral-500"
             style={{ left: activeLeft }}
           />
           <span
-            className="pointer-events-none absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-gray-400"
+            className="pointer-events-none absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded border-2 border-white bg-gray-400"
             style={{ left: activeLeft, top: `${yPct(am.expenses)}%` }}
           />
           <span
-            className="pointer-events-none absolute h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#4ade80] shadow"
+            className="pointer-events-none absolute h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded border-2 border-white bg-[#111827] shadow"
             style={{ left: activeLeft, top: `${yPct(am.income)}%` }}
           />
           <div
-            className="pointer-events-none absolute z-10 w-max -translate-x-1/2 -translate-y-full rounded-xl border border-neutral-200 bg-white px-3 py-2 shadow-lg"
+            className="pointer-events-none absolute z-10 w-max -translate-x-1/2 -translate-y-full rounded border border-neutral-200 bg-white px-3 py-2 shadow-lg"
             style={{
               left: `clamp(70px, ${xPct(active)}%, calc(100% - 70px))`,
               top: `calc(${yPct(Math.max(am.income, am.expenses))}% - 16px)`,
@@ -517,11 +518,11 @@ function TrendChart({ months }: { months: MonthData[] }) {
               {am.label} {am.year}
             </p>
             <p className="mt-1 flex items-center gap-1.5 text-xs text-gray-600">
-              <span className="h-2 w-2 rounded-full bg-[#4ade80]" />
+              <span className="h-2 w-2 rounded bg-[#111827]" />
               Income: {formatMoney(am.income)}
             </p>
             <p className="mt-0.5 flex items-center gap-1.5 text-xs text-gray-600">
-              <span className="h-2 w-2 rounded-full bg-gray-400" />
+              <span className="h-2 w-2 rounded bg-gray-400" />
               Expenses: {formatMoney(am.expenses)}
             </p>
           </div>
@@ -598,7 +599,7 @@ function Reports() {
       
       <aside className="hidden w-56 shrink-0 flex-col border-r border-neutral-200 p-4 pt-10 lg:sticky lg:top-0 lg:flex lg:h-screen">
         <NavLink to="/dashboard" className="flex items-center gap-2 px-1">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-black text-white">
+          <div className="flex h-9 w-9 items-center justify-center rounded bg-black text-white">
             <Wallet size={18} />
           </div>
           <span className="text-sm font-semibold">paytrack</span>
@@ -623,10 +624,10 @@ function Reports() {
             Log out
           </button>
 
-          <div className="mt-3 flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-3">
+          <div className="mt-3 flex items-center gap-3 rounded border border-neutral-200 bg-white p-3">
             <div
               title={username}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1c1c1d] text-xs font-medium text-white"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-[#1c1c1d] text-xs font-medium text-white"
             >
               {username ? username.charAt(0).toUpperCase() : "U"}
             </div>
@@ -644,7 +645,7 @@ function Reports() {
       <div className="min-w-0 flex-1 p-2 pb-6 sm:p-4">
         
         <div className="mx-3 mt-3 flex items-center gap-2 sm:mx-4 lg:hidden">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1c1c1d] text-white">
+          <div className="flex h-9 w-9 items-center justify-center rounded bg-[#1c1c1d] text-white">
             <Wallet size={18} />
           </div>
           <span className="text-sm font-semibold">paytrack</span>
@@ -663,7 +664,7 @@ function Reports() {
                 key={r.value}
                 type="button"
                 onClick={() => setMonths(r.value)}
-                className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
+                className={`rounded px-4 py-1.5 text-sm transition-colors ${
                   months === r.value
                     ? "bg-[#111827] text-white"
                     : "bg-white text-gray-600 hover:bg-white/60"
@@ -682,7 +683,7 @@ function Reports() {
                 (currency === "USD" && kesPerUsd === null) ||
                 (currency === "BTC" && kesPerBtc === null)
               }
-              className="flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-4 py-1.5 text-sm text-[#111827] transition-colors hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center gap-2 rounded border border-neutral-200 bg-white px-4 py-1.5 text-sm text-[#111827] transition-colors hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Download size={14} />
               {exporting ? "Preparing..." : "Download PDF"}
@@ -720,7 +721,7 @@ function Reports() {
                   <p className="text-sm font-semibold">Income vs expenses</p>
                   <div className="flex items-center gap-3 text-xs text-gray-500">
                     <span className="flex items-center gap-1.5">
-                      <span className="h-0.5 w-4 rounded-full bg-black" />
+                      <span className="h-0.5 w-4 rounded bg-black" />
                       Income
                     </span>
                     <span className="flex items-center gap-1.5">
@@ -758,9 +759,9 @@ function Reports() {
                             {formatMoney(c.total)} · {pct}%
                           </span>
                         </div>
-                        <div className="h-2 w-full rounded-full bg-neutral-200">
+                        <div className="h-2 w-full rounded bg-neutral-200">
                           <div
-                            className="h-2 rounded-full bg-[#4ade80]"
+                            className="h-2 rounded bg-[#111827]"
                             style={{ width: `${pct}%` }}
                           />
                         </div>

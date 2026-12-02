@@ -7,6 +7,7 @@ import {
   ArrowLeftRight,
   PiggyBank,
   BarChart3,
+  CalendarDays,
   Plus,
   Pencil,
   Trash2,
@@ -85,19 +86,20 @@ const menu = [
   { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard },
   { label: "Transactions", to: "/transactions", icon: ArrowLeftRight },
   { label: "Savings", to: "/savings", icon: PiggyBank },
+  { label: "Subscriptions", to: "/subscriptions", icon: CalendarDays },
   { label: "Reports", to: "/reports", icon: BarChart3 },
 ];
 const sideLink = ({ isActive }: { isActive: boolean }) =>
-  `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
+  `flex items-center gap-3 rounded px-3 py-2.5 text-sm transition-colors ${
     isActive
       ? "bg-white font-medium text-[#111827] shadow-sm"
       : "text-gray-500 hover:bg-white/60"
   }`;
 const card =
-  "rounded-2xl border border-neutral-200 bg-white p-4";
+  "rounded border border-neutral-200 bg-white p-4";
 
 const inputClass =
-  "w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-sm text-[#111827] outline-none transition-colors placeholder:text-gray-400 focus:border-[#4ade80]";
+  "w-full rounded border border-neutral-200 bg-white px-3 py-2.5 text-sm text-[#111827] outline-none transition-colors placeholder:text-gray-400 focus:border-neutral-500";
 
 async function request(path: string, options: RequestInit = {}) {
   const token = localStorage.getItem("token");
@@ -260,7 +262,7 @@ function Transactions() {
       <aside className="hidden w-56 shrink-0 flex-col border-r border-neutral-200 p-4 pt-10 lg:sticky lg:top-0 lg:flex lg:h-screen">
 
         <NavLink to="/dashboard" className="flex items-center gap-2 px-1">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-black text-white">
+          <div className="flex h-9 w-9 items-center justify-center rounded bg-black text-white">
             <Wallet size={18} />
           </div>
           <span className="text-sm font-semibold">paytrack</span>
@@ -282,10 +284,10 @@ function Transactions() {
             <LogOut size={18} />
             Log out
           </button>
-          <div className="mt-3 flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-3">
+          <div className="mt-3 flex items-center gap-3 rounded border border-neutral-200 bg-white p-3">
             <div
               title={username}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1c1c1d] text-xs font-medium text-white"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-[#1c1c1d] text-xs font-medium text-white"
             >
               {username ? username.charAt(0).toUpperCase() : "U"}
             </div>
@@ -301,7 +303,7 @@ function Transactions() {
       </aside>
       <div className="min-w-0 flex-1 p-2 pb-6 sm:p-4">
         <div className="mx-3 mt-3 flex items-center gap-2 sm:mx-4 lg:hidden">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1c1c1d] text-white">
+          <div className="flex h-9 w-9 items-center justify-center rounded bg-[#1c1c1d] text-white">
             <Wallet size={18} />
           </div>
           <span className="text-sm font-semibold">paytrack</span>
@@ -350,7 +352,7 @@ function Transactions() {
               <button
                 type="button"
                 onClick={reset}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-neutral-100 text-gray-500 hover:bg-neutral-200"
+                className="flex h-8 w-8 items-center justify-center rounded bg-neutral-100 text-gray-500 hover:bg-neutral-200"
                 aria-label="Cancel editing"
               >
                 <X size={16} />
@@ -441,7 +443,7 @@ function Transactions() {
             <button
               type="submit"
               disabled={saving}
-              className="flex items-center gap-2 rounded-full bg-[#4ade80] px-5 py-2.5 text-sm font-medium text-[#09090a] transition-colors hover:bg-[#4ade80] disabled:opacity-50"
+              className="flex items-center gap-2 rounded bg-[#111827] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#292a2d] disabled:opacity-50"
             >
               <Plus size={15} />
               {saving
@@ -455,7 +457,7 @@ function Transactions() {
               <button
                 type="button"
                 onClick={reset}
-                className="rounded-full px-4 py-2.5 text-sm text-gray-500 hover:bg-neutral-100"
+                className="rounded px-4 py-2.5 text-sm text-gray-500 hover:bg-neutral-100"
               >
                 Cancel
               </button>
@@ -471,7 +473,7 @@ function Transactions() {
               </p>
             </div>
 
-            <span className="rounded-full bg-neutral-100 px-3 py-1 text-xs text-gray-500">
+            <span className="rounded bg-neutral-100 px-3 py-1 text-xs text-gray-500">
               {items.length} records
             </span>
           </div>
@@ -488,7 +490,7 @@ function Transactions() {
 
           {!loading && !loadError && items.length === 0 && (
             <div className="py-12 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral-100 text-gray-400">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded bg-neutral-100 text-gray-400">
                 <ArrowLeftRight size={20} />
               </div>
               <p className="mt-3 text-sm font-medium">
@@ -508,9 +510,9 @@ function Transactions() {
               >
                 <div className="flex min-w-0 items-center gap-3">
                   <div
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded ${
                       t.type === "income"
-                        ? "bg-[#14251b] text-[#4ade80]"
+                        ? "bg-neutral-100 text-[#111827]"
                         : "bg-neutral-100 text-gray-500"
                     }`}
                   >
@@ -545,7 +547,7 @@ function Transactions() {
                       type="button"
                       onClick={() => startEdit(t)}
                       aria-label="Edit transaction"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-neutral-50 hover:text-[#4ade80]"
+                      className="flex h-8 w-8 items-center justify-center rounded text-gray-400 transition-colors hover:bg-neutral-50 hover:text-[#111827]"
                     >
                       <Pencil size={15} />
                     </button>
@@ -554,7 +556,7 @@ function Transactions() {
                       type="button"
                       onClick={() => remove(t._id)}
                       aria-label="Delete transaction"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-neutral-50 hover:text-gray-200"
+                      className="flex h-8 w-8 items-center justify-center rounded text-gray-400 transition-colors hover:bg-neutral-50 hover:text-gray-200"
                     >
                       <Trash2 size={15} />
                     </button>

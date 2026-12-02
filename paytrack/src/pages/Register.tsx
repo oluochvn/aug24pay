@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, AlertCircle, Wallet } from "lucide-react";
 
 const inputClass =
-  "w-full border border-[#292a2d] bg-[#1c1c1d] px-3.5 py-3 text-sm text-white outline-none transition placeholder:text-[#6b6f76] focus:border-[#4ade80] focus:ring-2 focus:ring-[#4ade80]/20";
+  "w-full border border-[#292a2d] bg-[#1c1c1d] px-3.5 py-3 text-sm text-white outline-none transition placeholder:text-[#6b6f76] focus:border-neutral-400 focus:ring-2 focus:ring-neutral-900/10";
 
 const labelClass = "mb-1.5 block text-xs font-medium text-[#e2e3e5]";
 export default function Register() {
@@ -78,35 +78,6 @@ export default function Register() {
             <p className="mt-1 text-sm text-[#97979a]">
               Sign up to get started with paytrack
             </p>
-          </div>
-          <button
-            type="button"
-            className="mt-6 flex w-full items-center justify-center gap-2.5 border border-[#ffffff22] bg-[#1c1c1d] py-3 text-sm font-medium text-[#e2e3e5] transition-colors hover:bg-[#252627]"
-          >
-            <svg className="h-4 w-4" viewBox="0 0 24 24">
-              <path
-                fill="#a3a3a7"
-                d="M23.52 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.48c-.28 1.5-1.13 2.78-2.4 3.63v3h3.88c2.27-2.09 3.56-5.17 3.56-8.82z"
-              />
-              <path
-                fill="#a3a3a7"
-                d="M12 24c3.24 0 5.96-1.07 7.95-2.91l-3.88-3c-1.08.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.26v3.1C3.24 21.3 7.26 24 12 24z"
-              />
-              <path
-                fill="#a3a3a7"
-                d="M5.27 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.37-2.28v-3.1H1.26A11.98 11.98 0 0 0 0 12c0 1.93.46 3.76 1.26 5.38l4.01-3.1z"
-              />
-              <path
-                fill="#a3a3a7"
-                d="M12 4.77c1.76 0 3.34.6 4.59 1.79l3.44-3.44C17.95 1.19 15.24 0 12 0 7.26 0 3.24 2.7 1.26 6.62l4.01 3.1c.95-2.85 3.6-4.96 6.73-4.96z"
-              />
-            </svg>
-            Continue with Google
-          </button>
-          <div className="mt-6 flex items-center gap-3">
-            <div className="h-px flex-1 bg-[#212224]" />
-            <span className="text-xs text-[#97979a]">or</span>
-            <div className="h-px flex-1 bg-[#212224]" />
           </div>
           {error && (
             <div
@@ -195,7 +166,7 @@ export default function Register() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••"
                   className={`${inputClass} pr-11`}
-                />,h
+                />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword((v) => !v)}
@@ -215,7 +186,7 @@ export default function Register() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#4ade80] py-3 text-sm font-medium text-[#09090a] transition-colors hover:bg-[#4ade80] disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full bg-[#111827] py-3 text-sm font-medium text-[#f5f5f5] transition-colors hover:bg-[#292a2d] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loading ? "Creating account..." : "Sign up"}
             </button>

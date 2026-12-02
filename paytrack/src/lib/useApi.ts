@@ -4,6 +4,33 @@ const API = "/api";
 
 const cache = new Map<string, unknown>();
 
+function safeResponseDetail(value: string): string {
+  return value
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&(?:nbsp|amp|lt|gt|quot|#39);/gi, " ")
+    .replace(/\bBearer\s+[^\s"'<>]+/gi, "Bearer [redacted]")
+    .replace(
+      /(["']?(?:access_token|refresh_token|token|password|secret|authorization)["']?\s*[:=]\s*["']?)[^"'&\s,}<]+/gi,
+      "$1[redacted]"
+    )
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 240);
+}
+
+function getErrorDetail(body: unknown, text: string): string {
+  if (typeof body === "object" && body !== null) {
+    const record = body as Record<string, unknown>;
+    if (typeof record.message === "string") {
+      return safeResponseDetail(record.message);
+    }
+    if (typeof record.error === "string") {
+      return safeResponseDetail(record.error);
+    }
+  }
+  return safeResponseDetail(text);
+}
+
 export const clearCache = () => cache.clear();
 
 export const logout = () => {
@@ -30,24 +57,33 @@ async function getJson<T>(path: string): Promise<T> {
   });
 
   const text = await res.text();
-  let body: { message?: string };
+  let body: unknown = null;
+  let parsed = false;
   try {
     body = JSON.parse(text);
+    parsed = true;
   } catch {
-    throw new Error(
-      res.status === 404
-        ? "API route not found. Redeploy the backend."
-        : "Server is starting up. Try again in a minute."
-    );
   }
-
   if (res.status === 401) {
     localStorage.removeItem("token");
     clearCache();
     window.location.assign("/login");
     throw new Error("Session expired");
   }
-  if (!res.ok) throw new Error(body.message || "Could not load data");
+  if (!res.ok) {
+    const detail = getErrorDetail(body, text);
+    throw new Error(
+      detail ? `Request failed (${res.status}): ${detail}` : `Request failed (${res.status})`
+    );
+  }
+  if (!parsed) {
+    const detail = safeResponseDetail(text);
+    throw new Error(
+      detail
+        ? `Server returned an invalid response (${res.status}): ${detail}`
+        : `Server returned an invalid response (${res.status}).`
+    );
+  }
   return body as unknown as T;
 }
 

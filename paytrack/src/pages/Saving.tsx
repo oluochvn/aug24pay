@@ -7,6 +7,7 @@ import {
   ArrowLeftRight,
   PiggyBank,
   BarChart3,
+  CalendarDays,
 } from "lucide-react";
 import { useApi, invalidate, logout } from "../lib/useApi";
 import { useCurrency } from "../lib/useCurrency";
@@ -26,15 +27,16 @@ const menu = [
   { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard },
   { label: "Transactions", to: "/transactions", icon: ArrowLeftRight },
   { label: "Savings", to: "/savings", icon: PiggyBank },
+  { label: "Subscriptions", to: "/subscriptions", icon: CalendarDays },
   { label: "Reports", to: "/reports", icon: BarChart3 },
 ];
 const sideLink = ({ isActive }: { isActive: boolean }) =>
-  `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
+  `flex items-center gap-3 rounded px-3 py-2.5 text-sm transition-colors ${
     isActive
       ? "bg-white font-medium text-[#111827] shadow-sm"
       : "text-gray-500 hover:bg-white/60"
   }`;
-const card = "rounded-2xl border border-neutral-200 bg-white p-4";
+const card = "rounded border border-neutral-200 bg-white p-4";
 async function apiRequest<T>(
   endpoint: string,
   method = "GET",
@@ -250,7 +252,7 @@ export default function Savings() {
     <div className="dashboard min-h-screen bg-white text-[#111827] lg:flex">
       <aside className="hidden w-56 shrink-0 flex-col border-r border-neutral-200 p-4 pt-10 lg:sticky lg:top-0 lg:flex lg:h-screen">
         <NavLink to="/dashboard" className="flex items-center gap-2 px-1">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-black text-white">
+          <div className="flex h-9 w-9 items-center justify-center rounded bg-black text-white">
             <Wallet size={18} />
           </div>
           <span className="text-sm font-semibold">paytrack</span>
@@ -272,10 +274,10 @@ export default function Savings() {
             <LogOut size={18} />
             Log out
           </button>
-          <div className="mt-3 flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-3">
+          <div className="mt-3 flex items-center gap-3 rounded border border-neutral-200 bg-white p-3">
             <div
               title={username}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1c1c1d] text-xs font-medium text-white"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-[#1c1c1d] text-xs font-medium text-white"
             >
               {username ? username.charAt(0).toUpperCase() : "U"}
             </div>
@@ -290,7 +292,7 @@ export default function Savings() {
       </aside>
       <div className="min-w-0 flex-1 p-2 pb-6 sm:p-4">
         <div className="mx-3 mt-3 flex items-center gap-2 sm:mx-4 lg:hidden">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1c1c1d] text-white">
+          <div className="flex h-9 w-9 items-center justify-center rounded bg-[#1c1c1d] text-white">
             <Wallet size={18} />
           </div>
           <span className="text-sm font-semibold">paytrack</span>
@@ -335,9 +337,9 @@ export default function Savings() {
                 {overallProgress.toFixed(0)}%
               </span>
             </div>
-            <div className="mt-3 h-2 w-full rounded-full bg-neutral-200">
+            <div className="mt-3 h-2 w-full rounded bg-neutral-200">
               <div
-                className="h-2 rounded-full bg-[#4ade80] transition-all"
+                className="h-2 rounded bg-[#111827] transition-all"
                 style={{ width: `${overallProgress}%` }}
               />
             </div>
@@ -370,7 +372,7 @@ export default function Savings() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. New laptop"
-                    className="w-full rounded-xl border border-neutral-200 bg-[#FAFAFA] px-3 py-2.5 text-sm outline-none transition placeholder:text-gray-400 focus:border-neutral-400 focus:bg-white"
+                    className="w-full rounded border border-neutral-200 bg-[#FAFAFA] px-3 py-2.5 text-sm outline-none transition placeholder:text-gray-400 focus:border-neutral-400 focus:bg-white"
                   />
                 </div>
                 <div>
@@ -392,7 +394,7 @@ export default function Savings() {
                     value={targetAmount}
                     onChange={(e) => setTargetAmount(e.target.value)}
                     placeholder="e.g. 50000"
-                    className="w-full rounded-xl border border-neutral-200 bg-[#FAFAFA] px-3 py-2.5 text-sm outline-none transition placeholder:text-gray-400 focus:border-neutral-400 focus:bg-white"
+                    className="w-full rounded border border-neutral-200 bg-[#FAFAFA] px-3 py-2.5 text-sm outline-none transition placeholder:text-gray-400 focus:border-neutral-400 focus:bg-white"
                   />
                 </div>
               </div>
@@ -400,14 +402,14 @@ export default function Savings() {
                 <p className="mt-3 text-xs text-gray-400">{formError}</p>
               )}
               {message && (
-                <p className="mt-3 text-xs text-[#4ade80]">{message}</p>
+                <p className="mt-3 text-xs text-gray-700">{message}</p>
               )}
 
               <div className="mt-4 flex flex-wrap gap-2">
                 <button
                   type="submit"
                   disabled={busy}
-                  className="rounded-xl bg-[#4ade80] px-5 py-2.5 text-sm font-medium text-[#09090a] transition hover:bg-[#4ade80] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded bg-[#111827] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#292a2d] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {busy
                     ? "Please wait..."
@@ -419,7 +421,7 @@ export default function Savings() {
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="rounded-xl border border-neutral-200 bg-white px-5 py-2.5 text-sm text-gray-600 transition hover:bg-neutral-50"
+                    className="rounded border border-neutral-200 bg-white px-5 py-2.5 text-sm text-gray-600 transition hover:bg-neutral-50"
                   >
                     Cancel
                   </button>
@@ -464,7 +466,7 @@ export default function Savings() {
                               {goal.name}
                             </span>
                             {completed && (
-                              <span className="rounded-full bg-[#14251b] px-2 py-0.5 text-[10px] font-medium text-[#4ade80]">
+                              <span className="rounded bg-neutral-100 px-2 py-0.5 text-[10px] font-medium text-[#111827]">
                                 Completed
                               </span>
                             )}
@@ -472,9 +474,9 @@ export default function Savings() {
                           <p className="mt-1 text-xs text-gray-500 sm:text-sm">
                             {formatMoney(saved)} of {formatMoney(target)}
                           </p>
-                          <div className="mt-2 h-2 w-full rounded-full bg-neutral-200">
+                          <div className="mt-2 h-2 w-full rounded bg-neutral-200">
                             <div
-                              className="h-2 rounded-full bg-[#4ade80] transition-all"
+                              className="h-2 rounded bg-[#111827] transition-all"
                               style={{ width: `${progress}%` }}
                             />
                           </div>
@@ -496,14 +498,14 @@ export default function Savings() {
                               setFormError("");
                               setMessage("");
                             }}
-                            className="rounded-lg bg-[#4ade80] px-3 py-2 text-xs font-medium text-[#09090a] transition hover:bg-[#4ade80]"
+                            className="rounded bg-[#111827] px-3 py-2 text-xs font-medium text-white transition hover:bg-[#292a2d]"
                           >
                             Add money
                           </button>
                           <button
                             type="button"
                             onClick={() => handleEdit(goal)}
-                            className="rounded-lg border border-neutral-200 px-3 py-2 text-xs text-gray-600 transition hover:bg-neutral-50"
+                            className="rounded border border-neutral-200 px-3 py-2 text-xs text-gray-600 transition hover:bg-neutral-50"
                           >
                             Edit
                           </button>
@@ -511,7 +513,7 @@ export default function Savings() {
                             type="button"
                             onClick={() => handleDelete(goal._id)}
                             disabled={busy}
-                            className="rounded-lg border border-neutral-200 px-3 py-2 text-xs text-gray-500 transition hover:bg-neutral-50 hover:text-gray-200 disabled:opacity-50"
+                            className="rounded border border-neutral-200 px-3 py-2 text-xs text-gray-500 transition hover:bg-neutral-50 hover:text-gray-200 disabled:opacity-50"
                           >
                             Delete
                           </button>
@@ -543,12 +545,12 @@ export default function Savings() {
                                 setDepositAmount(e.target.value)
                               }
                               placeholder="Enter amount"
-                              className="w-full rounded-xl border border-neutral-200 bg-[#FAFAFA] px-3 py-2.5 text-sm outline-none focus:border-neutral-400 focus:bg-white sm:max-w-xs"
+                              className="w-full rounded border border-neutral-200 bg-[#FAFAFA] px-3 py-2.5 text-sm outline-none focus:border-neutral-500 focus:bg-white sm:max-w-xs"
                             />
                             <button
                               type="submit"
                               disabled={busy}
-                              className="rounded-xl bg-[#4ade80] px-4 py-2.5 text-sm font-medium text-[#09090a] hover:bg-[#4ade80] disabled:opacity-50"
+                              className="rounded bg-[#111827] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#292a2d] disabled:opacity-50"
                             >
                               {busy ? "Adding..." : "Confirm deposit"}
                             </button>
@@ -559,7 +561,7 @@ export default function Savings() {
                                 setDepositAmount("");
                                 setFormError("");
                               }}
-                              className="rounded-xl border border-neutral-200 px-4 py-2.5 text-sm text-gray-600 hover:bg-neutral-50"
+                              className="rounded border border-neutral-200 px-4 py-2.5 text-sm text-gray-600 hover:bg-neutral-50"
                             >
                               Cancel
                             </button>

@@ -32,3 +32,15 @@ export interface SavingsGoal {
   savedAmount: number;
   targetDate?: string;
 }
+
+export type BillingCycle = "weekly" | "monthly" | "quarterly" | "yearly";
+
+export interface Subscription {
+  _id: string;
+  name: string;
+  amount: number;
+  billingCycle: BillingCycle;
+  nextPaymentDate: string;
+}
+
+export type SubscriptionInput = Omit<Subscription, "_id">;

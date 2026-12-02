@@ -9,6 +9,7 @@ import Landing from "./pages/landing";
 import Transactions from "./pages/Transactions";
 import Savings from "./pages/Saving";
 import Reports from "./pages/Report";
+import Subscriptions from "./pages/Subscriptions";
 import { CurrencyProvider } from "./lib/currency";
 
 type Theme = "light" | "dark";
@@ -48,6 +49,7 @@ export default function App() {
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/transactions" element={<Transactions />} />
         <Route path="/savings" element={<Savings />} />
+        <Route path="/subscriptions" element={<Subscriptions />} />
         <Route path="/reports" element={<Reports />} />
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>

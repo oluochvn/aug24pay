@@ -23,7 +23,7 @@ export default function MobileNavigation({
         aria-expanded={open}
         aria-controls="mobile-navigation"
         onClick={() => setOpen((value) => !value)}
-        className="flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3 py-2 text-sm text-gray-600"
+        className="flex items-center gap-2 rounded border border-neutral-200 bg-white px-3 py-2 text-sm text-gray-600"
       >
         {open ? <X size={16} /> : <Menu size={16} />}
         {open ? "Close" : "Menu"}
@@ -32,7 +32,7 @@ export default function MobileNavigation({
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="mt-2 flex flex-col gap-1 rounded-xl border border-neutral-200 bg-white p-2"
+          className="mt-2 flex flex-col gap-1 rounded border border-neutral-200 bg-white p-2"
         >
           {items.map(({ label, to }) => (
             <NavLink
@@ -40,9 +40,9 @@ export default function MobileNavigation({
               to={to}
               onClick={() => setOpen(false)}
               className={({ isActive }) =>
-                `rounded-lg px-3 py-2.5 text-sm ${
+                `rounded px-3 py-2.5 text-sm ${
                   isActive
-                    ? "bg-[#4ade80] font-medium text-[#09090a]"
+                    ? "bg-[#111827] font-medium text-white"
                     : "text-gray-600 hover:bg-neutral-50"
                 }`
               }
@@ -53,7 +53,7 @@ export default function MobileNavigation({
           <button
             type="button"
             onClick={logout}
-            className="rounded-lg px-3 py-2.5 text-left text-sm text-gray-600 hover:bg-neutral-50"
+            className="rounded px-3 py-2.5 text-left text-sm text-gray-600 hover:bg-neutral-50"
           >
             Log out
           </button>

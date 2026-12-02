@@ -6,6 +6,7 @@ import {
   ArrowLeftRight,
   PiggyBank,
   BarChart3,
+  CalendarDays,
   Moon,
   Sun,
 } from "lucide-react";
@@ -41,15 +42,16 @@ const menu = [
   { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard },
   { label: "Transactions", to: "/transactions", icon: ArrowLeftRight },
   { label: "Savings", to: "/savings", icon: PiggyBank },
+  { label: "Subscriptions", to: "/subscriptions", icon: CalendarDays },
   { label: "Reports", to: "/reports", icon: BarChart3 },
 ];
 const sideLink = ({ isActive }: { isActive: boolean }) =>
-  `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
+  `flex items-center gap-3 rounded px-3 py-2.5 text-sm transition-colors ${
     isActive
       ? "bg-white font-medium text-[#111827] shadow-sm"
       : "text-gray-500 hover:bg-white/60"
   }`;
-const card = "rounded-2xl border border-neutral-200 bg-white p-4";
+const card = "rounded border border-neutral-200 bg-white p-4";
 function Dashboard({
   theme,
   onToggleTheme,
@@ -76,7 +78,7 @@ function Dashboard({
     <div className="dashboard min-h-screen bg-white text-[#111827] lg:flex">
       <aside className="hidden w-56 shrink-0 flex-col border-r border-neutral-200 p-4 pt-10 lg:sticky lg:top-0 lg:flex lg:h-screen">
         <NavLink to="/dashboard" className="flex items-center gap-2 px-1">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-black text-white">
+          <div className="flex h-9 w-9 items-center justify-center rounded bg-black text-white">
             <Wallet size={18} />
           </div>
           <span className="text-sm font-semibold">paytrack</span>
@@ -98,10 +100,10 @@ function Dashboard({
             <LogOut size={18} />
             Log out
           </button>
-          <div className="mt-3 flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-3">
+          <div className="mt-3 flex items-center gap-3 rounded border border-neutral-200 bg-white p-3">
             <div
               title={username}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1c1c1d] text-xs font-medium text-white"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-[#1c1c1d] text-xs font-medium text-white"
             >
               {username ? username.charAt(0).toUpperCase() : "U"}
             </div>
@@ -116,7 +118,7 @@ function Dashboard({
       </aside>
       <div className="min-w-0 flex-1 p-2 pb-6 sm:p-4">
         <div className="mx-3 mt-3 flex items-center gap-2 sm:mx-4 lg:hidden">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#1c1c1d] text-white">
+          <div className="flex h-9 w-9 items-center justify-center rounded bg-[#1c1c1d] text-white">
             <Wallet size={18} />
           </div>
           <span className="text-sm font-semibold">paytrack</span>
@@ -173,7 +175,7 @@ function Dashboard({
                           : "KSH"
                     );
                   }}
-                  className="rounded-xl border border-neutral-200 bg-white px-3 py-1.5 text-sm"
+                  className="rounded border border-neutral-200 bg-white px-3 py-1.5 text-sm"
                 >
                   <option value="KSH">KSH</option>
                   <option value="USD" disabled={kesPerUsd === null}>
@@ -263,7 +265,7 @@ function Dashboard({
                           <p
                             className={`text-sm font-semibold ${
                               t.type === "income"
-                                ? "text-[#4ade80]"
+                                ? "text-[#111827]"
                                 : "text-gray-400"
                             }`}
                           >
@@ -330,7 +332,7 @@ function Dashboard({
                           </div>
                           <div className="mt-2 h-1 w-full bg-neutral-200">
                             <div
-                              className="h-1 bg-[#4ade80]"
+                              className="h-1 bg-[#111827]"
                               style={{ width: `${pct}%` }}
                             />
                           </div>

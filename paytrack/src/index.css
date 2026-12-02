@@ -231,16 +231,16 @@ body {
 
 :root[data-theme="light"] .landing-grain .landing-overview:hover .landing-balance-line,
 :root[data-theme="light"] .landing-grain .landing-feature-preview:hover .landing-report-income {
-  stroke: #16a34a;
+  stroke: #111827;
 }
 
 :root[data-theme="light"] .landing-grain .landing-overview:hover .landing-income,
 :root[data-theme="light"] .landing-grain .landing-feature-preview:hover .landing-transaction-income {
-  color: #16a34a;
+  color: #111827;
 }
 
 :root[data-theme="light"] .landing-grain .landing-feature-preview:hover .landing-savings-progress {
-  background-color: #16a34a;
+  background-color: #111827;
 }
 
 :root[data-theme="light"] .landing-grain::before {

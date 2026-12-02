@@ -17,7 +17,7 @@ import {
 } from "../lib/currency-utils";
 import { useCurrency } from "../lib/useCurrency";
 import MobileNavigation from "../components/MobileNavigation";
-import { receiptName, receiptSignature } from "./receiptMarks";
+import { receiptName } from "./receiptMarks";
 
 interface MonthData {
   label: string;
@@ -147,14 +147,14 @@ async function downloadPdf(
     return `${result}...`;
   };
   const drawVectorMark = (
-    mark: typeof receiptSignature,
+    mark: typeof receiptName,
     x: number,
     y: number,
     width: number,
     height: number
   ) => {
     const tokens = mark.path.match(/[MLZ]|-?\d+(?:\.\d+)?/g);
-    if (!tokens) throw new Error("Could not read the receipt signature.");
+    if (!tokens) throw new Error("Could not read the receipt name.");
     const path: { op: "m" | "l" | "h"; c?: number[] }[] = [];
     let tokenIndex = 0;
     while (tokenIndex < tokens.length) {
@@ -166,7 +166,7 @@ async function downloadPdf(
       const sourceX = Number(tokens[tokenIndex++]);
       const sourceY = Number(tokens[tokenIndex++]);
       if (!Number.isFinite(sourceX) || !Number.isFinite(sourceY)) {
-        throw new Error("The receipt signature path is invalid.");
+        throw new Error("The receipt name path is invalid.");
       }
       path.push({
         op: command === "M" ? "m" : "l",
@@ -412,7 +412,7 @@ async function downloadPdf(
   );
 
   y = Math.max(categoryY, summaryY) + 24;
-  if (y + 104 > H - M) {
+  if (y + 67 > H - M) {
     doc.addPage();
     y = 42;
     drawReceiptHeader(true);
@@ -421,18 +421,9 @@ async function downloadPdf(
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8);
   doc.setTextColor(55, 55, 55);
-  doc.text("PREPARED BY", M, signatureTop);
-  drawVectorMark(receiptSignature, M, signatureTop + 4, 72, 57);
-  drawVectorMark(receiptName, M + 88, signatureTop + 12, 132, 42);
-  doc.setDrawColor(156, 156, 156);
-  doc.setLineWidth(0.5);
-  doc.line(M, signatureTop + 65, M + 220, signatureTop + 65);
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(8);
-  doc.setTextColor(107, 107, 107);
-  doc.text("Signature", M, signatureTop + 77);
-  doc.text("Name", M + 88, signatureTop + 77);
-  y = signatureTop + 96;
+  doc.text("PREPARED BY", W / 2, signatureTop, { align: "center" });
+  drawVectorMark(receiptName, (W - 78) / 2, signatureTop + 5, 78, 25);
+  y = signatureTop + 49;
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   doc.setTextColor(107, 107, 107);

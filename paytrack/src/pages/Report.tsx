@@ -448,13 +448,13 @@ async function downloadPdf(
     y = 42;
     drawReceiptHeader(true);
   }
-  const signatureTop = y + 6;
+  const preparedByTop = y + 6;
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8);
   doc.setTextColor(55, 55, 55);
-  doc.text("PREPARED BY", W / 2, signatureTop, { align: "center" });
-  drawVectorMark(receiptName, (W - 78) / 2, signatureTop + 5, 78, 25);
-  y = signatureTop + 49;
+  doc.text("PREPARED BY", W / 2, preparedByTop, { align: "center" });
+  drawVectorMark(receiptName, (W - 78) / 2, preparedByTop + 5, 78, 25);
+  y = preparedByTop + 49;
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   doc.setTextColor(107, 107, 107);

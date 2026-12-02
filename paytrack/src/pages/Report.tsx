@@ -52,6 +52,13 @@ interface Transaction {
 
 const API_URL = "/api";
 
+function createReceiptNumber(date: Date) {
+  const sequence = String(Math.floor(Math.random() * 1000)).padStart(3, "0");
+  const monthCode = String.fromCharCode(65 + date.getMonth());
+  const minute = String(date.getMinutes()).padStart(2, "0");
+  return `VP${sequence}${monthCode}${minute}`;
+}
+
 const ranges = [
   { label: "1M", value: 1 },
   { label: "3M", value: 3 },
@@ -123,7 +130,7 @@ async function downloadPdf(
   const signedMoney = (amount: number) =>
     `${amount < 0 ? "-" : ""}${money(Math.abs(amount))}`;
   const generatedAt = new Date();
-  const receiptNo = `PT-${generatedAt.getTime().toString().slice(-8)}`;
+  const receiptNo = createReceiptNumber(generatedAt);
   const period = months === 1 ? "Last month" : `Last ${months} months`;
   const generatedDate = generatedAt.toLocaleDateString("en-KE", {
     day: "numeric",
@@ -350,14 +357,9 @@ async function downloadPdf(
     { label: "Net total", value: signedMoney(income - expenses), bold: true },
   ];
   let summaryY = summaryTop + 19;
-  const summaryRight = right;
   const summaryValueX = right;
   const summaryLabelX = summaryX;
-  summaryRows.forEach((row, index) => {
-    if (index === summaryRows.length - 1) {
-      doc.setDrawColor(156, 156, 156);
-      doc.line(summaryLabelX, summaryY - 5, summaryRight, summaryY - 5);
-    }
+  summaryRows.forEach((row) => {
     doc.setFont("helvetica", row.bold ? "bold" : "normal");
     doc.setFontSize(9);
     const textColor = row.bold ? 17 : 82;

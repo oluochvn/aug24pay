@@ -18,6 +18,7 @@ import {
 import { useCurrency } from "../lib/useCurrency";
 import MobileNavigation from "../components/MobileNavigation";
 import { receiptName } from "./receiptMarks";
+import receiptBackgroundUrl from "../assets/receipt-background.png";
 
 interface MonthData {
   label: string;
@@ -122,6 +123,36 @@ async function downloadPdf(
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const W = doc.internal.pageSize.getWidth();
   const H = doc.internal.pageSize.getHeight();
+  const backgroundImage = await new Promise<HTMLImageElement>((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error("Could not load the receipt background."));
+    image.src = receiptBackgroundUrl;
+  });
+  const drawPageBackground = () => {
+    const scale = Math.max(
+      W / backgroundImage.naturalWidth,
+      H / backgroundImage.naturalHeight
+    );
+    const imageWidth = backgroundImage.naturalWidth * scale;
+    const imageHeight = backgroundImage.naturalHeight * scale;
+    doc.saveGraphicsState();
+    doc.setGState(doc.GState({ opacity: 0.07 }));
+    doc.addImage(
+      backgroundImage,
+      "PNG",
+      (W - imageWidth) / 2,
+      (H - imageHeight) / 2,
+      imageWidth,
+      imageHeight
+    );
+    doc.restoreGraphicsState();
+  };
+  const addReceiptPage = () => {
+    doc.addPage();
+    drawPageBackground();
+  };
+  drawPageBackground();
   const M = 46;
   const right = W - M;
   const income = report.income ?? 0;
@@ -239,7 +270,7 @@ async function downloadPdf(
   drawMonthlyHeader();
   report.months.forEach((month) => {
     if (y + 18 + 135 > H - M) {
-      doc.addPage();
+      addReceiptPage();
       y = 42;
       drawReceiptHeader(true);
       drawMonthlyHeader(true);
@@ -295,7 +326,7 @@ async function downloadPdf(
   }
   transactions.forEach((transaction) => {
     if (y + rowHeight + 135 > H - M) {
-      doc.addPage();
+      addReceiptPage();
       y = 42;
       drawReceiptHeader(true);
       drawTableHeader();
@@ -332,7 +363,7 @@ async function downloadPdf(
   });
 
   if (y + 130 > H - M) {
-    doc.addPage();
+    addReceiptPage();
     y = 42;
     drawReceiptHeader(true);
   }
@@ -363,7 +394,7 @@ async function downloadPdf(
   } else {
     report.categories.forEach((category) => {
       if (categoryY + 18 > H - M - 20) {
-        doc.addPage();
+        addReceiptPage();
         y = 42;
         drawReceiptHeader(true);
         categoryY = y + 8;
@@ -413,7 +444,7 @@ async function downloadPdf(
 
   y = Math.max(categoryY, summaryY) + 24;
   if (y + 67 > H - M) {
-    doc.addPage();
+    addReceiptPage();
     y = 42;
     drawReceiptHeader(true);
   }

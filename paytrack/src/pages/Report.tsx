@@ -18,7 +18,7 @@ import {
 import { useCurrency } from "../lib/useCurrency";
 import MobileNavigation from "../components/MobileNavigation";
 import { receiptName } from "./receiptMarks";
-import receiptBackgroundUrl from "../assets/receipt-background.png";
+import receiptBackgroundUrl from "../assets/receipt-background.jpg";
 
 interface MonthData {
   label: string;
@@ -137,10 +137,10 @@ async function downloadPdf(
     const imageWidth = backgroundImage.naturalWidth * scale;
     const imageHeight = backgroundImage.naturalHeight * scale;
     doc.saveGraphicsState();
-    doc.setGState(doc.GState({ opacity: 0.07 }));
+    doc.setGState(doc.GState({ opacity: 0.04 }));
     doc.addImage(
       backgroundImage,
-      "PNG",
+      "JPEG",
       (W - imageWidth) / 2,
       (H - imageHeight) / 2,
       imageWidth,

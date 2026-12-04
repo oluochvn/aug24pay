@@ -56,7 +56,9 @@ export default function App() {
       {location.pathname !== "/dashboard" && (
         <button
           type="button"
-          className="theme-toggle"
+          className={`theme-toggle ${
+            location.pathname === "/landing" ? "landing-theme-toggle" : ""
+          }`}
           aria-pressed={theme === "dark"}
           aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}

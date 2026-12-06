@@ -83,11 +83,11 @@ const day = (d: string) =>
     year: "numeric",
   });
 const menu = [
-  { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard, logo: "/dashboard.svg" },
-  { label: "Transactions", to: "/transactions", icon: ArrowLeftRight, logo: "/transaction.svg" },
-  { label: "Savings", to: "/savings", icon: PiggyBank, logo: "/save1.svg" },
+  { label: "Dashboard", to: "/dashboard", icon: LayoutDashboard },
+  { label: "Transactions", to: "/transactions", icon: ArrowLeftRight },
+  { label: "Savings", to: "/savings", icon: PiggyBank },
   { label: "Subscriptions", to: "/subscriptions", icon: CalendarDays },
-  { label: "Reports", to: "/reports", icon: BarChart3, logo: "/report.svg" },
+  { label: "Reports", to: "/reports", icon: BarChart3 },
 ];
 const sideLink = ({ isActive }: { isActive: boolean }) =>
   `flex items-center gap-3 rounded px-3 py-2.5 text-sm transition-colors ${
@@ -266,13 +266,9 @@ function Transactions() {
           <span className="text-sm font-semibold">paytrack</span>
         </NavLink>
         <nav className="mt-8 space-y-1 border-b-2 border-white/10">
-          {menu.map(({ label, to, icon: Icon, logo }) => (
+          {menu.map(({ label, to, icon: Icon }) => (
             <NavLink key={to} to={to} className={sideLink}>
-              {logo ? (
-                <img src={logo} alt="" className="h-[18px] w-[18px] object-contain" />
-              ) : (
-                <Icon size={18} />
-              )}
+              <Icon size={18} />
               {label}
             </NavLink>
           ))}

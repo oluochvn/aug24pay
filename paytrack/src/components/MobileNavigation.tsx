@@ -6,7 +6,6 @@ import { logout } from "../lib/useApi";
 interface NavigationItem {
   label: string;
   to: string;
-  logo?: string;
 }
 
 export default function MobileNavigation({
@@ -35,7 +34,7 @@ export default function MobileNavigation({
           aria-label="Mobile navigation"
           className="mt-2 flex flex-col gap-1 rounded border border-neutral-200 bg-white p-2"
         >
-          {items.map(({ label, to, logo }) => (
+          {items.map(({ label, to }) => (
             <NavLink
               key={to}
               to={to}
@@ -48,20 +47,7 @@ export default function MobileNavigation({
                 }`
               }
             >
-              {({ isActive }) => (
-                <>
-                  {logo && (
-                    <img
-                      src={logo}
-                      alt=""
-                      className={`h-[18px] w-[18px] object-contain ${
-                        isActive ? "invert" : ""
-                      }`}
-                    />
-                  )}
-                  {label}
-                </>
-              )}
+              {label}
             </NavLink>
           ))}
           <button

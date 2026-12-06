@@ -8,6 +8,18 @@
   color-scheme: dark;
 }
 
+.brand-logo-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .brand-logo-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .brand-logo-dark {
+  display: block;
+}
+
 body {
   background: #f2f2f2;
   color: #111827;

@@ -9,6 +9,7 @@ import {
   PiggyBank,
   ReceiptText,
 } from "lucide-react";
+import BrandLogo from "../components/BrandLogo";
 
 const features = [
   {
@@ -61,7 +62,8 @@ function Landing() {
           aria-label="Main navigation"
         >
           <div className="flex items-center gap-6 lg:gap-10">
-            <span className="shrink-0 text-xl font-semibold tracking-tight">
+            <span className="flex shrink-0 items-center gap-2 text-xl font-semibold tracking-tight">
+              <BrandLogo className="h-7 w-7" />
               Paytrack
             </span>
             <ul className="hidden items-center gap-5 text-sm text-white/65 md:flex lg:gap-7">

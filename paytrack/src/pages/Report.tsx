@@ -16,6 +16,7 @@ import {
 } from "../lib/currency-utils";
 import { useCurrency } from "../lib/useCurrency";
 import MobileNavigation from "../components/MobileNavigation";
+import BrandLogo from "../components/BrandLogo";
 import { receiptName } from "./receiptMarks";
 import receiptBackgroundUrl from "../assets/receipt-background.jpg";
 
@@ -720,9 +721,7 @@ function Reports() {
       
       <aside className="hidden w-56 shrink-0 flex-col border-r border-neutral-200 p-4 pt-10 lg:sticky lg:top-0 lg:flex lg:h-screen">
         <NavLink to="/dashboard" className="flex items-center gap-2 px-1">
-          <div className="flex h-9 w-9 items-center justify-center rounded bg-black">
-            <img src="/pay.svg" alt="" className="h-5 w-5 object-contain invert" />
-          </div>
+          <BrandLogo className="h-7 w-7" />
           <span className="text-sm font-semibold">paytrack</span>
         </NavLink>
 
@@ -770,9 +769,7 @@ function Reports() {
       <div className="min-w-0 flex-1 p-2 pb-6 sm:p-4">
         
         <div className="mx-3 mt-3 flex items-center gap-2 sm:mx-4 lg:hidden">
-          <div className="flex h-9 w-9 items-center justify-center rounded bg-[#1c1c1d]">
-            <img src="/pay.svg" alt="" className="h-5 w-5 object-contain invert" />
-          </div>
+          <BrandLogo className="h-7 w-7" />
           <span className="text-sm font-semibold">paytrack</span>
         </div>
 

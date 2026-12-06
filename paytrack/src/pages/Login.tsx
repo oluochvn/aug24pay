@@ -1,7 +1,7 @@
 
 import { useState, useEffect, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { Eye, EyeOff, AlertCircle, Wallet } from "lucide-react";
+import { Eye, EyeOff, AlertCircle } from "lucide-react";
 import { clearCache } from "../lib/useApi";
 
 const API = "/api";
@@ -85,8 +85,8 @@ export default function Login() {
       className="auth-login relative min-h-screen w-full overflow-hidden bg-[#F2F2F2] text-[#111827]"
     >
       <header className="relative flex items-center gap-2 px-6 py-5 sm:px-10">
-        <div className="flex h-9 w-9 items-center justify-center rounded bg-black/70 text-white">
-          <Wallet size={18} />
+        <div className="flex h-9 w-9 items-center justify-center rounded bg-black/70">
+          <img src="/pay.svg" alt="" className="h-5 w-5 object-contain invert" />
         </div>
         <span className="text-sm font-semibold">paytrack</span>
       </header>

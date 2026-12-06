@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { Eye, EyeOff, AlertCircle, Wallet } from "lucide-react";
+import { Eye, EyeOff, AlertCircle } from "lucide-react";
 
 const inputClass =
   "w-full border border-[#292a2d] bg-[#1c1c1d] px-3.5 py-3 text-sm text-white outline-none transition placeholder:text-[#6b6f76] focus:border-neutral-400 focus:ring-2 focus:ring-neutral-900/10";
@@ -64,8 +64,8 @@ export default function Register() {
       className="auth-register min-h-screen w-full bg-[#09090A] text-white"
     >
       <header className="flex items-center gap-2 px-6 py-5 sm:px-10">
-        <div className="flex h-9 w-9 items-center justify-center bg-[#1c1c1d] text-white">
-          <Wallet size={18} />
+        <div className="flex h-9 w-9 items-center justify-center bg-[#1c1c1d]">
+          <img src="/pay.svg" alt="" className="h-5 w-5 object-contain invert" />
         </div>
         <span className="text-sm font-semibold">paytrack</span>
       </header>

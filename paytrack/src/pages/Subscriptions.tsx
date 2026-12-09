@@ -46,12 +46,12 @@ const menu = [
   { label: "Reports", to: "/reports", icon: BarChart3 },
 ];
 const sideLink = ({ isActive }: { isActive: boolean }) =>
-  `flex items-center gap-3 rounded px-3 py-2.5 text-sm transition-colors ${
+  `flex items-center gap-3 rounded-md px-3 py-2.5 text-sm transition-colors ${
     isActive
-      ? "bg-white font-medium text-[#111827] shadow-sm"
-      : "text-gray-500 hover:bg-white/60"
+      ? "bg-[#111827] font-medium text-white"
+      : "text-gray-500 hover:bg-neutral-100"
   }`;
-const card = "rounded border border-neutral-200 bg-white p-4";
+const card = "rounded-md border border-neutral-200 bg-white p-4";
 const inputClass =
   "w-full rounded border border-neutral-200 bg-[#FAFAFA] px-3 py-2.5 text-sm outline-none transition placeholder:text-gray-400 focus:border-neutral-400 focus:bg-white";
 const emptyForm = (): SubscriptionForm => ({

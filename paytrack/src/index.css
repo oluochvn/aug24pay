@@ -21,22 +21,16 @@
 }
 
 body {
-  background: #f2f2f2;
+  background: #fff;
   color: #111827;
 }
 
 .dashboard {
-  background-image:
-    radial-gradient(ellipse at 72% 5%, rgb(59 130 246 / 9%), transparent 38%),
-    radial-gradient(ellipse at 8% 95%, rgb(0 0 0 / 3%), transparent 42%),
-    linear-gradient(135deg, #fff 0%, #f5f5f5 100%);
+  background: #fff;
 }
 
 :root[data-theme="dark"] .dashboard {
-  background-image:
-    radial-gradient(ellipse at 72% 5%, rgb(59 130 246 / 7%), transparent 38%),
-    radial-gradient(ellipse at 8% 95%, rgb(255 255 255 / 2%), transparent 42%),
-    linear-gradient(135deg, #09090a 0%, #151515 100%);
+  background: #000;
 }
 
 .theme-toggle {
@@ -83,7 +77,7 @@ body {
 }
 
 :root[data-theme="dark"] body {
-  background: #09090a;
+  background: #000;
   color: #f5f5f5;
 }
 
@@ -111,7 +105,7 @@ body {
 :root[data-theme="dark"] .dashboard,
 :root[data-theme="dark"] .admin-dashboard,
 :root[data-theme="dark"] .auth-login {
-  background-color: #09090a !important;
+  background-color: #000 !important;
   color: #f5f5f5 !important;
 }
 
@@ -122,7 +116,7 @@ body {
 :root[data-theme="dark"] .admin-dashboard [class~="bg-white"],
 :root[data-theme="dark"] .auth-login [class~="bg-white"],
 :root[data-theme="dark"] .auth-login [class~="bg-[#FAFAFA]"] {
-  background-color: #121213 !important;
+  background-color: #000 !important;
 }
 
 :root[data-theme="dark"] .dashboard [class~="bg-neutral-200"],
@@ -177,13 +171,53 @@ body {
 }
 
 :root[data-theme="dark"] .auth-login [class~="bg-[#F2F2F2]"] {
-  background-color: #09090a !important;
+  background-color: #000 !important;
 }
 
+:root[data-theme="light"] .admin-dashboard,
+:root[data-theme="light"] .auth-login,
 :root[data-theme="light"] .auth-register {
-  background-color: #f2f2f2 !important;
+  background-color: #fff !important;
   color: #111827 !important;
   color-scheme: light;
+}
+
+:root[data-theme="dark"] .auth-register {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+/* Shared application shell: flat surfaces and compact spacing. */
+.dashboard aside {
+  width: 15rem;
+  padding: 2rem 1.25rem;
+  background: #fff;
+}
+
+:root[data-theme="dark"] .dashboard aside {
+  background: #000;
+}
+
+.dashboard aside nav {
+  margin-top: 2.5rem;
+  border: 0;
+}
+
+.dashboard .rounded,
+.dashboard .rounded-xl,
+.dashboard .rounded-lg,
+.admin-dashboard .rounded,
+.auth-login .rounded,
+.auth-register .rounded {
+  border-radius: 0.375rem;
+}
+
+.admin-dashboard {
+  background-color: #fff !important;
+}
+
+:root[data-theme="dark"] .admin-dashboard {
+  background-color: #000 !important;
 }
 
 :root[data-theme="light"] .auth-register [class~="bg-[#121213]"],
@@ -192,7 +226,7 @@ body {
 }
 
 :root[data-theme="light"] .auth-register [class~="bg-[#09090A]"] {
-  background-color: #f2f2f2 !important;
+  background-color: #fff !important;
 }
 
 :root[data-theme="light"] .auth-register [class~="text-white"],
@@ -211,19 +245,19 @@ body {
 }
 
 :root[data-theme="light"] .landing-grain {
-  background-color: #f7f7f7 !important;
+  background-color: #fff !important;
   color: #111827 !important;
 }
 
 :root[data-theme="light"] .landing-grain header,
 :root[data-theme="light"] .landing-grain nav {
-  background-color: #f7f7f7 !important;
+  background-color: #fff !important;
   border-color: rgb(17 24 39 / 14%) !important;
 }
 
 :root[data-theme="light"] .landing-grain [class~="bg-black"],
 :root[data-theme="light"] .landing-grain [class~="bg-[#0d0d0d]"] {
-  background-color: #f7f7f7 !important;
+  background-color: #fff !important;
 }
 
 :root[data-theme="light"] .landing-grain [class~="text-white"],
@@ -302,19 +336,4 @@ body {
 
 :root[data-theme="light"] .landing-grain .landing-visual-fill {
   background-color: #111827 !important;
-}
-
-.dashboard [class~="bg-white"][class~="border-neutral-200"]:not(button):not(input),
-.admin-dashboard [class~="bg-white"][class~="border-neutral-200"]:not(button):not(input) {
-  background-color: rgb(255 255 255 / 76%) !important;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 8px 24px rgb(17 24 39 / 5%);
-}
-
-:root[data-theme="dark"] .dashboard [class~="bg-white"][class~="border-neutral-200"]:not(button):not(input),
-:root[data-theme="dark"] .admin-dashboard [class~="bg-white"][class~="border-neutral-200"]:not(button):not(input) {
-  background-color: rgb(18 18 19 / 78%) !important;
-  border-color: rgb(255 255 255 / 10%) !important;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
 }

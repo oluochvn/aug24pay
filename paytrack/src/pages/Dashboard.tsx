@@ -46,12 +46,12 @@ const menu = [
   { label: "Reports", to: "/reports", icon: BarChart3 },
 ];
 const sideLink = ({ isActive }: { isActive: boolean }) =>
-  `flex items-center gap-3 rounded px-3 py-2.5 text-sm transition-colors ${
+  `flex items-center gap-3 rounded-md px-3 py-2.5 text-sm transition-colors ${
     isActive
-      ? "bg-white font-medium text-[#111827] shadow-sm"
-      : "text-gray-500 hover:bg-white/60"
+      ? "bg-[#111827] font-medium text-white"
+      : "text-gray-500 hover:bg-neutral-100"
   }`;
-const card = "rounded border border-neutral-200 bg-white p-4";
+const card = "rounded-md border border-neutral-200 bg-white p-4";
 function Dashboard({
   theme,
   onToggleTheme,
@@ -76,12 +76,12 @@ function Dashboard({
   const username = data?.user?.username || "";
   return (
     <div className="dashboard min-h-screen bg-white text-[#111827] lg:flex">
-      <aside className="hidden w-56 shrink-0 flex-col border-r border-neutral-200 p-4 pt-10 lg:sticky lg:top-0 lg:flex lg:h-screen">
+      <aside className="hidden w-60 shrink-0 flex-col border-r border-neutral-200 px-5 py-8 lg:sticky lg:top-0 lg:flex lg:h-screen">
         <NavLink to="/dashboard" className="flex items-center gap-2 px-1">
           <BrandLogo className="h-7 w-7" />
           <span className="text-sm font-semibold">paytrack</span>
         </NavLink>
-        <nav className="mt-8 space-y-1 border-b-2 border-white/10">
+        <nav className="mt-10 space-y-1">
           {menu.map(({ label, to, icon: Icon }) => (
             <NavLink key={to} to={to} className={sideLink}>
               <Icon size={18} />
@@ -128,12 +128,12 @@ function Dashboard({
 
         {(!error || data) && (
           <>
-            <div className="mx-3 mt-6 flex flex-wrap items-end justify-between gap-4 sm:mx-4 md:mx-8">
+            <div className="mx-3 mt-5 flex flex-wrap items-center justify-between gap-3 sm:mx-4 md:mx-8">
               <div>
-                <h1 className="text-2xl font-semibold">Dashboard</h1>
-                <p className="text-sm text-gray-500">
-                  Take Control of Your Money
-                </p>
+                <h1 className="text-xl font-semibold">Dashboard</h1>
+                {username && (
+                  <p className="mt-0.5 text-xs text-gray-500">{username}</p>
+                )}
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <select
@@ -193,28 +193,28 @@ function Dashboard({
                 </button>
               </div>
             </div>
-            <div className="m-3 mt-5 grid grid-cols-2 gap-3 sm:m-4 sm:mt-6 md:m-8 md:mt-6 md:grid-cols-3 md:gap-6">
-              <div className={`col-span-2 md:col-span-1 ${card}`}>
-                <p className="text-sm text-gray-500">Total Balance</p>
-                <p className="mt-1 break-words text-xl font-semibold sm:text-2xl">
+            <div className="m-3 mt-4 grid grid-cols-1 gap-2 sm:m-4 sm:grid-cols-3 sm:gap-3 md:m-8 md:mt-5">
+              <div className={card}>
+                <p className="text-xs text-gray-500">Total balance</p>
+                <p className="mt-2 break-words text-lg font-semibold sm:text-xl">
                   {loading ? "..." : formatMoney(data?.balance)}
                 </p>
               </div>
               <div className={card}>
-                <p className="text-sm text-gray-500">Income</p>
-                <p className="mt-1 break-words text-lg font-semibold text-black sm:text-2xl">
+                <p className="text-xs text-gray-500">Income</p>
+                <p className="mt-2 break-words text-lg font-semibold sm:text-xl">
                   {loading ? "..." : formatMoney(data?.income)}
                 </p>
               </div>
               <div className={card}>
-                <p className="text-sm text-gray-500">Expense</p>
-                <p className="mt-1 break-words text-lg font-semibold text-black/80 sm:text-2xl">
+                <p className="text-xs text-gray-500">Expenses</p>
+                <p className="mt-2 break-words text-lg font-semibold sm:text-xl">
                   {loading ? "..." : formatMoney(data?.expenses)}
                 </p>
               </div>
             </div>
-            <div className="mx-3 space-y-4 sm:mx-4 md:mx-8 md:space-y-6">
-              <section className={card}>
+            <div className="mx-3 grid gap-3 sm:mx-4 md:mx-8 md:grid-cols-12">
+              <section className={`${card} md:col-span-7`}>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h2 className="text-sm font-semibold">Recent transactions</h2>
@@ -277,7 +277,7 @@ function Dashboard({
                   </ul>
                 )}
               </section>
-              <section className={card}>
+              <section className={`${card} md:col-span-5`}>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h2 className="text-sm font-semibold">Savings goals</h2>

@@ -76,12 +76,12 @@ const menu = [
 ];
 
 const sideLink = ({ isActive }: { isActive: boolean }) =>
-  `flex items-center gap-3 rounded px-3 py-2.5 text-sm transition-colors ${
+  `flex items-center gap-3 rounded-md px-3 py-2.5 text-sm transition-colors ${
     isActive
-      ? "bg-white font-medium text-[#111827] shadow-sm"
-      : "text-gray-500 hover:bg-white/60"
+      ? "bg-[#111827] font-medium text-white"
+      : "text-gray-500 hover:bg-neutral-100"
   }`;
-const card = "rounded border border-neutral-200 bg-white p-4";
+const card = "rounded-md border border-neutral-200 bg-white p-4";
 async function fetchTransactions(months: number): Promise<Transaction[]> {
   const token = localStorage.getItem("token");
 
@@ -584,14 +584,7 @@ function TrendChart({ months }: { months: MonthData[] }) {
             preserveAspectRatio="none"
             className="absolute inset-0 h-full w-full overflow-visible"
           >
-            <defs>
-              <linearGradient id="trend-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#111827" stopOpacity="0.12" />
-                <stop offset="100%" stopColor="#111827" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-
-            {n > 1 && <path d={areaPath} fill="url(#trend-fill)" />}
+            {n > 1 && <path d={areaPath} fill="#111827" fillOpacity={0.06} />}
 
             {n > 1 && (
               <path

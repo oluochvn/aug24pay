@@ -69,7 +69,7 @@ export default function Register() {
         <span className="text-sm font-semibold">paytrack</span>
       </header>
       <main className="flex justify-center px-4 pb-10 pt-2 sm:pt-6">
-        <div className="w-full max-w-md border border-[#212224] bg-[#121213] p-6 sm:p-8">
+        <div className="w-full max-w-md rounded-md border border-[#212224] bg-[#121213] p-6 sm:p-8">
           <div className="text-center">
             <h1 className="text-2xl font-semibold tracking-tight">
               Create your account

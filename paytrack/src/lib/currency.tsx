@@ -1,19 +1,15 @@
 import { useEffect, useState } from "react";
 import { CurrencyContext } from "./currency-context";
 import { formatCurrency, type Currency } from "./currency-utils";
-
 interface ExchangeRateResponse {
   result: string;
   time_last_update_utc: string;
   rates?: { KES?: number };
 }
-
 interface BitcoinPriceResponse {
   bitcoin?: { kes?: number; last_updated_at?: number };
 }
-
 const STORAGE_KEY = "paytrack-currency";
-
 export function CurrencyProvider({ children }: { children: React.ReactNode }) {
   const [currency, setCurrency] = useState<Currency>(() =>
     localStorage.getItem(STORAGE_KEY) === "USD"
@@ -75,7 +71,6 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
     void fetchExchangeRate();
     return () => controller.abort();
   }, []);
-
   useEffect(() => {
     const controller = new AbortController();
 
@@ -98,7 +93,6 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
         ) {
           throw new Error("A BTC to KSH exchange rate was not provided.");
         }
-
         setKesPerBtc(rate);
         if (result.bitcoin?.last_updated_at) {
           setBtcRateUpdatedAt(

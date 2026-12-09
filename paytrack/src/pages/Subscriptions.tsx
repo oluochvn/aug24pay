@@ -265,45 +265,54 @@ export default function Subscriptions() {
           <span className="text-sm font-semibold">paytrack</span>
         </div>
         <MobileNavigation items={menu} />
-        <div className="mx-3 mt-6 sm:mx-4 md:mx-8">
-          <h1 className="text-2xl font-semibold">Subscriptions</h1>
-          <p className="text-sm text-gray-500">
-            Keep an eye on recurring payments and upcoming renewal dates.
-          </p>
+        <div className="mx-3 mt-5 flex flex-wrap items-center justify-between gap-3 sm:mx-4 md:mx-8">
+          <div>
+            <h1 className="text-xl font-semibold">Subscriptions</h1>
+            <p className="mt-0.5 text-xs text-gray-500">
+              Recurring costs and upcoming payment dates
+            </p>
+          </div>
+          <span className="text-xs tabular-nums text-gray-500">
+            {loading ? "Loading…" : `${subscriptions.length} tracked`}
+          </span>
         </div>
 
-        <div className="m-3 mt-5 grid grid-cols-1 gap-3 sm:m-4 sm:grid-cols-3 md:m-8 md:mt-6 md:gap-6">
+        <div className="m-3 mt-4 grid grid-cols-1 gap-2 sm:m-4 sm:grid-cols-3 sm:gap-3 md:m-8 md:mt-5">
           <div className={card}>
-            <p className="text-sm text-gray-500">Tracked subscriptions</p>
-            <p className="mt-1 text-2xl font-semibold">
+            <p className="text-xs text-gray-500">Subscriptions</p>
+            <p className="mt-2 text-lg font-semibold tabular-nums sm:text-xl">
               {loading ? "..." : subscriptions.length}
             </p>
           </div>
           <div className={card}>
-            <p className="text-sm text-gray-500">Estimated monthly spend</p>
-            <p className="mt-1 break-words text-xl font-semibold sm:text-2xl">
+            <p className="text-xs text-gray-500">Monthly equivalent</p>
+            <p className="mt-2 break-words text-lg font-semibold tabular-nums sm:text-xl">
               {loading ? "..." : formatMoney(monthlySpend)}
             </p>
           </div>
           <div className={card}>
-            <p className="text-sm text-gray-500">Due in the next 7 days</p>
-            <p className="mt-1 text-2xl font-semibold">
+            <p className="text-xs text-gray-500">Due within 7 days</p>
+            <p className="mt-2 text-lg font-semibold tabular-nums sm:text-xl">
               {loading ? "..." : dueSoon}
             </p>
           </div>
         </div>
 
-        <div className="mx-3 space-y-4 sm:mx-4 md:mx-8 md:space-y-6">
-          <section className={card}>
-            <div className="flex items-center gap-2">
-              <Plus size={18} />
-              <h2 className="text-sm font-semibold">Add a subscription</h2>
+        <div className="mx-3 grid gap-3 sm:mx-4 md:mx-8 md:grid-cols-12">
+          <section className={`${card} md:col-span-5`}>
+            <div className="flex items-start gap-3">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-neutral-200">
+                <Plus size={16} />
+              </div>
+              <div>
+                <h2 className="text-sm font-semibold">Add subscription</h2>
+                <p className="mt-1 text-xs text-gray-500">
+                  Record the recurring cost and next payment date.
+                </p>
+              </div>
             </div>
-            <p className="mt-1 text-xs text-gray-500">
-              Add its recurring cost and the next date you expect to be charged.
-            </p>
             <form onSubmit={submit} className="mt-4">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-1">
                 <div>
                   <label
                     htmlFor="subscriptionName"
@@ -398,66 +407,61 @@ export default function Subscriptions() {
                   (currency === "USD" && kesPerUsd === null) ||
                   (currency === "BTC" && kesPerBtc === null)
                 }
-                className="mt-4 rounded bg-[#111827] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#292a2d] disabled:cursor-not-allowed disabled:opacity-50"
+                className="mt-4 rounded-md bg-[#111827] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#292a2d] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {saving ? "Saving..." : "Add subscription"}
               </button>
             </form>
           </section>
 
-          <section className={card}>
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2 className="text-sm font-semibold">Your subscriptions</h2>
-                <p className="mt-1 text-xs text-gray-500">
-                  {subscriptions.length}{" "}
-                  {subscriptions.length === 1 ? "subscription" : "subscriptions"}
-                </p>
-              </div>
-              <CalendarDays size={18} className="text-gray-500" />
+          <section className={`${card} md:col-span-7`}>
+            <div className="flex items-center justify-between gap-3 border-b border-neutral-200 pb-3">
+              <h2 className="text-sm font-semibold">Payment schedule</h2>
+              <CalendarDays size={16} className="text-gray-500" />
             </div>
             {loading ? (
-              <p className="mt-4 text-sm text-gray-500">Loading subscriptions...</p>
+              <p className="py-6 text-sm text-gray-500">Loading subscriptions...</p>
             ) : loadError ? (
-              <p role="alert" className="mt-4 text-sm text-gray-700">
+              <p role="alert" className="py-6 text-sm text-gray-700">
                 Unable to load subscriptions: {loadError}
               </p>
             ) : subscriptions.length === 0 ? (
-              <p className="mt-4 text-sm text-gray-500">
-                No subscriptions yet. Add one above to start tracking renewal dates.
+              <p className="py-6 text-sm text-gray-500">
+                No subscriptions yet. Add one to start tracking payment dates.
               </p>
             ) : (
-              <ul className="mt-3 divide-y divide-neutral-100">
+              <ul className="divide-y divide-neutral-200">
                 {upcoming.map((subscription) => {
                   const remaining = daysUntil(subscription.nextPaymentDate);
                   return (
                     <li
                       key={subscription._id}
-                      className="flex flex-col gap-3 py-4 first:pt-1 sm:flex-row sm:items-center sm:justify-between"
+                      className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 py-4 first:pt-4"
                     >
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium">{subscription.name}</p>
                         <p className="mt-1 text-xs text-gray-500">
-                          {billingCycleLabels[subscription.billingCycle]}
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-between gap-3 sm:justify-end">
-                        <div className="text-left sm:text-right">
-                          <p className="text-sm font-medium">{formatDate(subscription.nextPaymentDate)}</p>
-                          <p
-                            className={`mt-1 text-xs ${
-                              remaining <= 7
-                                ? "font-medium text-gray-700"
-                                : "text-gray-500"
-                            }`}
-                          >
-                            {countdown(remaining)}
-                          </p>
-                        </div>
-                        <p className="min-w-20 text-right text-sm font-semibold">
+                          {billingCycleLabels[subscription.billingCycle]} ·{" "}
                           {formatMoney(subscription.amount)}
                         </p>
                       </div>
+                      <p className="text-right text-sm font-medium tabular-nums">
+                        {formatDate(subscription.nextPaymentDate)}
+                      </p>
+                      <span
+                        className={`col-start-1 w-fit border px-2 py-1 text-[11px] ${
+                          remaining <= 7
+                            ? "border-neutral-400 font-medium text-[#111827]"
+                            : "border-neutral-200 text-gray-500"
+                        }`}
+                      >
+                        {countdown(remaining)}
+                      </span>
+                      <p className="text-right text-xs text-gray-500">
+                        {monthlyEquivalent(subscription) === subscription.amount
+                          ? "per month"
+                          : `${formatMoney(monthlyEquivalent(subscription))} / month`}
+                      </p>
                     </li>
                   );
                 })}

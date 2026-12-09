@@ -31,18 +31,15 @@ interface CategoryData {
   category: string;
   total: number;
 }
-
 interface Report {
   months: MonthData[];
   categories: CategoryData[];
   income: number;
   expenses: number;
 }
-
 interface Summary {
   user?: { username?: string };
 }
-
 interface Transaction {
   _id: string;
   type: "income" | "expense";

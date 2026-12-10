@@ -33,6 +33,7 @@ interface SubscriptionForm {
 
 const API = "/api";
 const SUBSCRIPTIONS = "/subscriptions";
+const SUBSCRIPTIONS_ENABLED = false;
 const billingCycleLabels: Record<BillingCycle, string> = {
   weekly: "Weekly",
   monthly: "Monthly",
@@ -159,6 +160,7 @@ export default function Subscriptions() {
   }).length;
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!SUBSCRIPTIONS_ENABLED) return;
     setFormError("");
     setMessage("");
     const enteredAmount = Number(form.amount);
@@ -268,6 +270,13 @@ export default function Subscriptions() {
             </span>
           </div>
         </div>
+        <p
+          role="status"
+          className="mx-3 mt-4 border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-gray-600 sm:mx-4 md:mx-8"
+        >
+          Subscription management is under development. Existing subscriptions
+          are view-only for now.
+        </p>
         <div className="m-3 mt-4 grid grid-cols-1 gap-2 sm:m-4 sm:grid-cols-3 sm:gap-3 md:m-8 md:mt-5">
           <div className={card}>
             <p className="text-xs text-gray-500">Subscriptions</p>
@@ -315,6 +324,7 @@ export default function Subscriptions() {
                     id="subscriptionName"
                     type="text"
                     required
+                    disabled={!SUBSCRIPTIONS_ENABLED}
                     maxLength={100}
                     value={form.name}
                     onChange={(event) => updateForm("name", event.target.value)}
@@ -333,6 +343,7 @@ export default function Subscriptions() {
                     id="subscriptionAmount"
                     type="number"
                     required
+                    disabled={!SUBSCRIPTIONS_ENABLED}
                     min={currency === "BTC" ? "0.00000001" : "0.01"}
                     step="any"
                     value={form.amount}
@@ -350,6 +361,7 @@ export default function Subscriptions() {
                   </label>
                   <select
                     id="billingCycle"
+                    disabled={!SUBSCRIPTIONS_ENABLED}
                     value={form.billingCycle}
                     onChange={(event) =>
                       updateForm("billingCycle", event.target.value as BillingCycle)
@@ -373,6 +385,7 @@ export default function Subscriptions() {
                     id="nextPaymentDate"
                     type="date"
                     required
+                    disabled={!SUBSCRIPTIONS_ENABLED}
                     value={form.nextPaymentDate}
                     onChange={(event) =>
                       updateForm("nextPaymentDate", event.target.value)
@@ -394,13 +407,14 @@ export default function Subscriptions() {
               <button
                 type="submit"
                 disabled={
+                  !SUBSCRIPTIONS_ENABLED ||
                   saving ||
                   (currency === "USD" && kesPerUsd === null) ||
                   (currency === "BTC" && kesPerBtc === null)
                 }
                 className="mt-4 rounded-md bg-[#111827] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#292a2d] disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {saving ? "Saving..." : "Add subscription"}
+                {saving ? "Saving..." : "Under development"}
               </button>
             </form>
           </section>

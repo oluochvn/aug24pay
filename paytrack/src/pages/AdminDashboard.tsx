@@ -359,7 +359,7 @@ export default function AdminDashboard() {
                                   ? "You cannot delete your own account here."
                                   : "Delete user"
                               }
-                              className="rounded border border-neutral-200 p-2 text-gray-400 hover:bg-neutral-100 disabled:opacity-50"
+                              className="dark-delete-action rounded border border-neutral-200 p-2 text-gray-400 hover:bg-neutral-100 disabled:opacity-50"
                             >
                               <Trash2 size={15} />
                             </button>

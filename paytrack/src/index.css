@@ -6,6 +6,13 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --dark-background: #101827;
+  --dark-surface: #1a2638;
+  --dark-surface-raised: #26364b;
+  --dark-border: #3a4b63;
+  --dark-text: #f1f5f9;
+  --dark-muted: #bdc8d8;
+  --dark-accent: #3b82f6;
 }
 
 .brand-logo-dark {
@@ -30,7 +37,7 @@ body {
 }
 
 :root[data-theme="dark"] .dashboard {
-  background: #000;
+  background: var(--dark-background);
 }
 
 .theme-toggle {
@@ -77,36 +84,36 @@ body {
 }
 
 :root[data-theme="dark"] body {
-  background: #000;
-  color: #f5f5f5;
+  background: var(--dark-background);
+  color: var(--dark-text);
 }
 
 :root[data-theme="dark"] .theme-toggle {
-  border-color: #343638;
-  background: #1c1c1d;
-  color: #f5f5f5;
+  border-color: var(--dark-border);
+  background: var(--dark-surface);
+  color: var(--dark-text);
 }
 
 :root[data-theme="dark"] .theme-toggle:hover {
-  background: #292a2d;
+  background: var(--dark-surface-raised);
 }
 
 :root[data-theme="dark"] .theme-toggle-inline {
-  border-color: #292a2d;
-  background: #121213;
-  color: #a1a1aa;
+  border-color: var(--dark-border);
+  background: var(--dark-surface);
+  color: var(--dark-muted);
 }
 
 :root[data-theme="dark"] .theme-toggle-inline:hover {
-  background: #292a2d;
-  color: #f5f5f5;
+  background: var(--dark-surface-raised);
+  color: var(--dark-text);
 }
 
 :root[data-theme="dark"] .dashboard,
 :root[data-theme="dark"] .admin-dashboard,
 :root[data-theme="dark"] .auth-login {
-  background-color: #000 !important;
-  color: #f5f5f5 !important;
+  background-color: var(--dark-background) !important;
+  color: var(--dark-text) !important;
 }
 
 :root[data-theme="dark"] .dashboard [class~="bg-white"],
@@ -116,13 +123,19 @@ body {
 :root[data-theme="dark"] .admin-dashboard [class~="bg-white"],
 :root[data-theme="dark"] .auth-login [class~="bg-white"],
 :root[data-theme="dark"] .auth-login [class~="bg-[#FAFAFA]"] {
-  background-color: #000 !important;
+  background-color: var(--dark-surface) !important;
 }
 
 :root[data-theme="dark"] .dashboard [class~="bg-neutral-200"],
 :root[data-theme="dark"] .admin-dashboard [class~="bg-neutral-100"],
 :root[data-theme="dark"] .auth-login [class~="bg-neutral-100"] {
-  background-color: #212224 !important;
+  background-color: var(--dark-surface-raised) !important;
+}
+
+:root[data-theme="dark"] .dashboard [class~="bg-[#111827]"],
+:root[data-theme="dark"] .admin-dashboard [class~="bg-[#111827]"],
+:root[data-theme="dark"] .auth-login [class~="bg-[#111827]"] {
+  background-color: var(--dark-accent) !important;
 }
 
 :root[data-theme="dark"] .dashboard [class~="text-[#111827]"],
@@ -141,7 +154,7 @@ body {
 :root[data-theme="dark"] .admin-dashboard [class~="text-gray-600"],
 :root[data-theme="dark"] .auth-login [class~="text-gray-500"],
 :root[data-theme="dark"] .auth-login [class~="text-gray-600"] {
-  color: #a1a1aa !important;
+  color: var(--dark-muted) !important;
 }
 
 :root[data-theme="dark"] .dashboard [class~="border-neutral-100"],
@@ -149,14 +162,21 @@ body {
 :root[data-theme="dark"] .dashboard [class~="border-neutral-200/70"],
 :root[data-theme="dark"] .admin-dashboard [class~="border-neutral-200"],
 :root[data-theme="dark"] .auth-login [class~="border-neutral-200"] {
-  border-color: #292a2d !important;
+  border-color: var(--dark-border) !important;
 }
 
 :root[data-theme="dark"] .dashboard nav a:not([aria-current="page"]):hover,
 :root[data-theme="dark"] .dashboard nav button:hover,
 :root[data-theme="dark"] .dashboard aside button:hover {
-  background-color: #292a2d !important;
-  color: #f5f5f5 !important;
+  background-color: var(--dark-surface-raised) !important;
+  color: var(--dark-text) !important;
+}
+
+:root[data-theme="dark"] .dashboard .dark-delete-action:not(:disabled):hover,
+:root[data-theme="dark"] .admin-dashboard .dark-delete-action:not(:disabled):hover {
+  border-color: var(--dark-border) !important;
+  background-color: var(--dark-surface-raised) !important;
+  color: var(--dark-text) !important;
 }
 
 :root[data-theme="dark"] .dashboard input,
@@ -166,12 +186,12 @@ body {
 :root[data-theme="dark"] .admin-dashboard select,
 :root[data-theme="dark"] .admin-dashboard textarea,
 :root[data-theme="dark"] .auth-login input {
-  background-color: #1c1c1d;
-  color: #f5f5f5;
+  background-color: var(--dark-surface-raised);
+  color: var(--dark-text);
 }
 
 :root[data-theme="dark"] .auth-login [class~="bg-[#F2F2F2]"] {
-  background-color: #000 !important;
+  background-color: var(--dark-background) !important;
 }
 
 :root[data-theme="light"] .admin-dashboard,
@@ -183,8 +203,8 @@ body {
 }
 
 :root[data-theme="dark"] .auth-register {
-  background-color: #000 !important;
-  color: #fff !important;
+  background-color: var(--dark-background) !important;
+  color: var(--dark-text) !important;
 }
 
 /* Shared application shell: flat surfaces and compact spacing. */
@@ -195,7 +215,7 @@ body {
 }
 
 :root[data-theme="dark"] .dashboard aside {
-  background: #000;
+  background: #141f30;
 }
 
 .dashboard aside nav {
@@ -217,7 +237,7 @@ body {
 }
 
 :root[data-theme="dark"] .admin-dashboard {
-  background-color: #000 !important;
+  background-color: var(--dark-background) !important;
 }
 
 :root[data-theme="light"] .auth-register [class~="bg-[#121213]"],

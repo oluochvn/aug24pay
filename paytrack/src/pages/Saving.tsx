@@ -513,7 +513,7 @@ export default function Savings() {
                             type="button"
                             onClick={() => handleDelete(goal._id)}
                             disabled={busy}
-                            className="rounded border border-neutral-200 px-3 py-2 text-xs text-gray-500 transition hover:bg-neutral-50 hover:text-gray-200 disabled:opacity-50"
+                            className="dark-delete-action rounded border border-neutral-200 px-3 py-2 text-xs text-gray-500 transition hover:bg-neutral-50 hover:text-gray-200 disabled:opacity-50"
                           >
                             Delete
                           </button>

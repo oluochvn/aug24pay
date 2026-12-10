@@ -556,7 +556,7 @@ function Transactions() {
                       type="button"
                       onClick={() => remove(t._id)}
                       aria-label="Delete transaction"
-                      className="flex h-8 w-8 items-center justify-center rounded text-gray-400 transition-colors hover:bg-neutral-50 hover:text-gray-200"
+                      className="dark-delete-action flex h-8 w-8 items-center justify-center rounded text-gray-400 transition-colors hover:bg-neutral-50 hover:text-gray-200"
                     >
                       <Trash2 size={15} />
                     </button>

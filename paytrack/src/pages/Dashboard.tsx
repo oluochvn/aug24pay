@@ -273,7 +273,7 @@ function Dashboard({
                           </div>
                           <div className="mt-2 h-1 w-full bg-neutral-200">
                             <div
-                              className="h-1 bg-[#111827]"
+                              className="progress-indicator h-1 bg-[#111827]"
                               style={{ width: `${pct}%` }}
                             />
                           </div>

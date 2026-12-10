@@ -871,7 +871,7 @@ function Reports() {
                         </div>
                         <div className="h-2 w-full rounded bg-neutral-200">
                           <div
-                            className="h-2 rounded bg-[#111827]"
+                            className="progress-indicator h-2 rounded bg-[#111827]"
                             style={{ width: `${pct}%` }}
                           />
                         </div>

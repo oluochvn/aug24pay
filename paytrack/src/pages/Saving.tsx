@@ -339,7 +339,7 @@ export default function Savings() {
             </div>
             <div className="mt-3 h-2 w-full rounded bg-neutral-200">
               <div
-                className="h-2 rounded bg-[#111827] transition-all"
+                className="progress-indicator h-2 rounded bg-[#111827] transition-all"
                 style={{ width: `${overallProgress}%` }}
               />
             </div>
@@ -476,7 +476,7 @@ export default function Savings() {
                           </p>
                           <div className="mt-2 h-2 w-full rounded bg-neutral-200">
                             <div
-                              className="h-2 rounded bg-[#111827] transition-all"
+                              className="progress-indicator h-2 rounded bg-[#111827] transition-all"
                               style={{ width: `${progress}%` }}
                             />
                           </div>

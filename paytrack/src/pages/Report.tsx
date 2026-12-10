@@ -768,7 +768,7 @@ function Reports() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <CurrencySelector />
+            <CurrencySelector showThemeToggle />
             {ranges.map((r) => (
               <button
                 key={r.value}

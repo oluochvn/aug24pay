@@ -262,7 +262,7 @@ export default function Subscriptions() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <CurrencySelector />
+            <CurrencySelector showThemeToggle />
             <span className="text-xs tabular-nums text-gray-500">
               {loading ? "Loading…" : `${subscriptions.length} tracked`}
             </span>

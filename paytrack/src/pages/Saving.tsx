@@ -302,7 +302,7 @@ export default function Savings() {
               Keep track of what you're putting aside
             </p>
           </div>
-          <CurrencySelector />
+          <CurrencySelector showThemeToggle />
         </div>
         <div className="m-3 mt-5 grid grid-cols-2 gap-3 sm:m-4 sm:mt-6 md:m-8 md:mt-6 md:grid-cols-3 md:gap-6">
           <div className={`col-span-2 md:col-span-1 ${card}`}>

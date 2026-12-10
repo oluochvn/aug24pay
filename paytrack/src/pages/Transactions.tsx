@@ -16,6 +16,7 @@ import { useApi, invalidate, logout } from "../lib/useApi";
 import { useCurrency } from "../lib/useCurrency";
 import MobileNavigation from "../components/MobileNavigation";
 import BrandLogo from "../components/BrandLogo";
+import CurrencySelector from "../components/CurrencySelector";
 
 const API = "/api";
 const TX = "/transactions";
@@ -305,11 +306,14 @@ function Transactions() {
           <span className="text-sm font-semibold">paytrack</span>
         </div>
         <MobileNavigation items={menu} />
-        <div className="mx-3 mt-6 sm:mx-4 md:mx-8">
-          <h1 className="text-2xl font-semibold">Transactions</h1>
-          <p className="text-sm text-gray-500">
-            Manage and track your income and expenses
-          </p>
+        <div className="mx-3 mt-6 flex flex-wrap items-start justify-between gap-3 sm:mx-4 md:mx-8">
+          <div>
+            <h1 className="text-2xl font-semibold">Transactions</h1>
+            <p className="text-sm text-gray-500">
+              Manage and track your income and expenses
+            </p>
+          </div>
+          <CurrencySelector />
         </div>
         <div className="m-3 mt-5 grid grid-cols-2 gap-3 sm:m-4 sm:mt-6 md:m-8 md:mt-6 md:grid-cols-3 md:gap-6">
           <div className={`col-span-2 md:col-span-1 ${card}`}>

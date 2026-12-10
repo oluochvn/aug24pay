@@ -17,6 +17,7 @@ import {
 import { useCurrency } from "../lib/useCurrency";
 import MobileNavigation from "../components/MobileNavigation";
 import BrandLogo from "../components/BrandLogo";
+import CurrencySelector from "../components/CurrencySelector";
 import { receiptName } from "./receiptMarks";
 import receiptBackgroundUrl from "../assets/receipt-background.jpg";
 
@@ -767,6 +768,7 @@ function Reports() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <CurrencySelector />
             {ranges.map((r) => (
               <button
                 key={r.value}

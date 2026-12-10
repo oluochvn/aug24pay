@@ -18,6 +18,7 @@ import type {
 } from "../types";
 import BrandLogo from "../components/BrandLogo";
 import MobileNavigation from "../components/MobileNavigation";
+import CurrencySelector from "../components/CurrencySelector";
 
 type SubscriptionList =
   | Subscription[]
@@ -67,7 +68,6 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     window.location.assign("/login");
     throw new Error("Please log in to manage subscriptions.");
   }
-
   const response = await fetch(`${API}${path}`, {
     ...options,
     headers: {
@@ -91,12 +91,10 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   }
   return result as T;
 }
-
 function getSubscriptions(data: SubscriptionList | null): Subscription[] {
   if (Array.isArray(data)) return data;
   return data?.subscriptions ?? [];
 }
-
 function daysUntil(date: string): number {
   const [year, month, day] = date.slice(0, 10).split("-").map(Number);
   const target = Date.UTC(year, month - 1, day);
@@ -104,7 +102,6 @@ function daysUntil(date: string): number {
   const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   return Math.round((target - today) / 86_400_000);
 }
-
 function formatDate(date: string): string {
   const [year, month, day] = date.slice(0, 10).split("-").map(Number);
   return new Date(year, month - 1, day).toLocaleDateString("en-KE", {
@@ -113,7 +110,6 @@ function formatDate(date: string): string {
     year: "numeric",
   });
 }
-
 function monthlyEquivalent(subscription: Subscription): number {
   switch (subscription.billingCycle) {
     case "weekly":
@@ -126,7 +122,6 @@ function monthlyEquivalent(subscription: Subscription): number {
       return subscription.amount;
   }
 }
-
 function countdown(days: number): string {
   if (days < 0) {
     const overdueDays = Math.abs(days);
@@ -135,7 +130,6 @@ function countdown(days: number): string {
   if (days === 0) return "Due today";
   return `${days} ${days === 1 ? "day" : "days"} left`;
 }
-
 export default function Subscriptions() {
   const navigate = useNavigate();
   const { currency, kesPerUsd, kesPerBtc, formatMoney, toKsh } = useCurrency();
@@ -163,7 +157,6 @@ export default function Subscriptions() {
     const remaining = daysUntil(subscription.nextPaymentDate);
     return remaining >= 0 && remaining <= 7;
   }).length;
-
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setFormError("");
@@ -182,7 +175,6 @@ export default function Subscriptions() {
       setFormError("The exchange rate is unavailable. Please try again later.");
       return;
     }
-
     setSaving(true);
     try {
       const payload: SubscriptionInput = {
@@ -221,12 +213,10 @@ export default function Subscriptions() {
       setSaving(false);
     }
   };
-
   const updateForm = <K extends keyof SubscriptionForm>(
     key: K,
     value: SubscriptionForm[K]
   ) => setForm((current) => ({ ...current, [key]: value }));
-
   return (
     <div className="dashboard min-h-screen bg-white text-[#111827] lg:flex">
       <aside className="hidden w-56 shrink-0 flex-col border-r border-neutral-200 p-4 pt-10 lg:sticky lg:top-0 lg:flex lg:h-screen">
@@ -258,7 +248,6 @@ export default function Subscriptions() {
           </div>
         </div>
       </aside>
-
       <div className="min-w-0 flex-1 p-2 pb-6 sm:p-4">
         <div className="mx-3 mt-3 flex items-center gap-2 sm:mx-4 lg:hidden">
           <BrandLogo className="h-7 w-7" />
@@ -272,11 +261,13 @@ export default function Subscriptions() {
               Recurring costs and upcoming payment dates
             </p>
           </div>
-          <span className="text-xs tabular-nums text-gray-500">
-            {loading ? "Loading…" : `${subscriptions.length} tracked`}
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <CurrencySelector />
+            <span className="text-xs tabular-nums text-gray-500">
+              {loading ? "Loading…" : `${subscriptions.length} tracked`}
+            </span>
+          </div>
         </div>
-
         <div className="m-3 mt-4 grid grid-cols-1 gap-2 sm:m-4 sm:grid-cols-3 sm:gap-3 md:m-8 md:mt-5">
           <div className={card}>
             <p className="text-xs text-gray-500">Subscriptions</p>

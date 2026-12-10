@@ -13,6 +13,7 @@ import { logout, useApi } from "../lib/useApi";
 import { useCurrency } from "../lib/useCurrency";
 import MobileNavigation from "../components/MobileNavigation";
 import BrandLogo from "../components/BrandLogo";
+import CurrencySelector from "../components/CurrencySelector";
 interface Transaction {
   _id: string;
   type: "income" | "expense";
@@ -60,19 +61,7 @@ function Dashboard({
   onToggleTheme: () => void;
 }) {
   const { data, loading, error } = useApi<Summary>("/summary");
-  const {
-    currency,
-    setCurrency,
-    kesPerUsd,
-    kesPerBtc,
-    rateUpdatedAt,
-    btcRateUpdatedAt,
-    rateLoading,
-    rateError,
-    btcRateLoading,
-    btcRateError,
-    formatMoney,
-  } = useCurrency();
+  const { formatMoney } = useCurrency();
   const username = data?.user?.username || "";
   return (
     <div className="dashboard min-h-screen bg-white text-[#111827] lg:flex">
@@ -136,51 +125,7 @@ function Dashboard({
                 )}
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <select
-                  id="summary-currency"
-                  aria-label="Currency"
-                  title={
-                    currency === "KSH"
-                      ? "KSH"
-                      : currency === "USD"
-                        ? rateError
-                          ? `Exchange rate unavailable: ${rateError}`
-                          : rateLoading
-                            ? "Loading exchange rate"
-                            : `1 USD = ${kesPerUsd?.toLocaleString("en-KE")} KSH${
-                                rateUpdatedAt ? ` · Updated ${rateUpdatedAt}` : ""
-                              }`
-                        : btcRateError
-                          ? `Bitcoin price unavailable: ${btcRateError}`
-                          : btcRateLoading
-                            ? "Loading Bitcoin price"
-                            : `1 BTC = ${kesPerBtc?.toLocaleString("en-KE")} KSH${
-                                btcRateUpdatedAt
-                                  ? ` · Updated ${btcRateUpdatedAt}`
-                                  : ""
-                              }`
-                  }
-                  value={currency}
-                  onChange={(event) => {
-                    const selected = event.target.value;
-                    setCurrency(
-                      selected === "USD"
-                        ? "USD"
-                        : selected === "BTC"
-                          ? "BTC"
-                          : "KSH"
-                    );
-                  }}
-                  className="rounded border border-neutral-200 bg-white px-3 py-1.5 text-sm"
-                >
-                  <option value="KSH">KSH</option>
-                  <option value="USD" disabled={kesPerUsd === null}>
-                    USD
-                  </option>
-                  <option value="BTC" disabled={kesPerBtc === null}>
-                    BTC
-                  </option>
-                </select>
+                <CurrencySelector />
                 <button
                   type="button"
                   className="theme-toggle-inline"
